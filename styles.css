@@ -1,0 +1,1619 @@
+/* ==========================================================================
+   NEXA Kitt Browser - macOS Sonoma / Sequoia Inspired Design System
+   Emerald & Mint Accent on Frosted Acrylic Dark Glass
+   ========================================================================== */
+
+:root {
+  --mac-bg-base: #0B0F17;
+  --mac-titlebar-bg: rgba(18, 24, 38, 0.85);
+  --mac-toolbar-bg: rgba(23, 32, 51, 0.72);
+  --mac-drawer-bg: rgba(15, 23, 42, 0.94);
+  --mac-popover-bg: rgba(24, 34, 53, 0.95);
+  --mac-border: rgba(255, 255, 255, 0.08);
+  --mac-border-hover: rgba(255, 255, 255, 0.16);
+  --mac-text: #F1F5F9;
+  --mac-text-muted: #94A3B8;
+  --mac-emerald: #10B981;
+  --mac-emerald-glow: rgba(16, 185, 129, 0.25);
+  --mac-emerald-dark: #065F46;
+  --mac-blue: #0A84FF;
+  --mac-amber: #F59E0B;
+  --mac-red: #EF4444;
+  --mac-radius-sm: 6px;
+  --mac-radius-md: 10px;
+  --mac-radius-lg: 14px;
+  --mac-radius-pill: 9999px;
+  --mac-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  --mac-transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body.mac-os-theme {
+  font-family: var(--mac-font);
+  background-color: var(--mac-bg-base);
+  color: var(--mac-text);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================
+   macOS Window Header & Traffic Lights
+   ========================================== */
+.mac-titlebar {
+  height: 42px;
+  background: var(--mac-titlebar-bg);
+  backdrop-filter: blur(28px) saturate(190%);
+  border-bottom: 1px solid var(--mac-border);
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 16px;
+  z-index: 100;
+  -webkit-app-region: drag; /* Window draggable region */
+}
+
+/* Iconic Apple Traffic Lights */
+.traffic-lights {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  -webkit-app-region: no-drag;
+}
+
+.traffic-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.12s ease;
+}
+
+.traffic-btn:hover {
+  transform: scale(1.1);
+}
+
+.btn-close {
+  background-color: #FF5F56;
+  border: 1px solid #E0443E;
+}
+
+.btn-minimize {
+  background-color: #FFBD2E;
+  border: 1px solid #DEA123;
+}
+
+.btn-maximize {
+  background-color: #27C93F;
+  border: 1px solid #1AAB29;
+}
+
+/* App Branding */
+.mac-app-branding {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  -webkit-app-region: no-drag;
+}
+
+.nexa-brand-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  object-fit: cover;
+  box-shadow: 0 2px 8px var(--mac-emerald-glow);
+}
+
+.nexa-brand-text {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--mac-emerald);
+}
+
+.nexa-brand-tag {
+  font-size: 11px;
+  color: var(--mac-text-muted);
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 2px 7px;
+  border-radius: var(--mac-radius-pill);
+}
+
+/* macOS Safari / Arc Style Tab Strip */
+.tab-strip-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  max-width: 780px;
+  margin-left: 8px;
+  -webkit-app-region: no-drag;
+}
+
+.tab-strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tab-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.browser-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid transparent;
+  border-radius: var(--mac-radius-md);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mac-text-muted);
+  cursor: pointer;
+  min-width: 140px;
+  max-width: 220px;
+  transition: var(--mac-transition);
+}
+
+.browser-tab:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--mac-text);
+}
+
+.browser-tab.active {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #FFFFFF;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+.tab-title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tab-close-btn {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 11px;
+  opacity: 0.6;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.browser-tab:hover .tab-close-btn {
+  opacity: 0.9;
+}
+
+.tab-close-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  opacity: 1;
+}
+
+.new-tab-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--mac-radius-md);
+  border: none;
+  background: transparent;
+  color: var(--mac-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--mac-transition);
+}
+
+.new-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--mac-text);
+}
+
+.mac-drag-spacer {
+  flex: 1;
+  height: 100%;
+}
+
+/* ==========================================
+   macOS Navigation Toolbar & Pill Omnibox
+   ========================================== */
+.mac-toolbar {
+  height: 52px;
+  background: var(--mac-toolbar-bg);
+  backdrop-filter: blur(28px) saturate(190%);
+  border-bottom: 1px solid var(--mac-border);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+  z-index: 90;
+}
+
+.nav-button-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mac-btn {
+  border: none;
+  background: transparent;
+  color: var(--mac-text-muted);
+  border-radius: var(--mac-radius-md);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--mac-transition);
+}
+
+.mac-icon-btn {
+  width: 34px;
+  height: 34px;
+}
+
+.mac-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--mac-text);
+}
+
+.mac-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Pill Omnibox (Safari style) */
+.mac-omnibox {
+  flex: 1;
+  max-width: 680px;
+  height: 36px;
+  background: rgba(11, 15, 23, 0.65);
+  border: 1px solid var(--mac-border);
+  border-radius: var(--mac-radius-pill);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 8px;
+  transition: var(--mac-transition);
+}
+
+.mac-omnibox:focus-within {
+  border-color: var(--mac-emerald);
+  box-shadow: 0 0 0 3px var(--mac-emerald-glow);
+  background: rgba(11, 15, 23, 0.95);
+}
+
+.omnibox-security-icon {
+  color: var(--mac-emerald);
+  display: flex;
+  align-items: center;
+}
+
+.omnibox-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--mac-text);
+  font-family: var(--mac-font);
+  font-size: 13px;
+}
+
+.omnibox-input::placeholder {
+  color: rgba(148, 163, 184, 0.6);
+}
+
+.omnibox-actions {
+  display: flex;
+  align-items: center;
+}
+
+.omnibox-action-btn {
+  background: none;
+  border: none;
+  color: var(--mac-text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.omnibox-action-btn:hover {
+  color: var(--mac-amber);
+}
+
+/* Toolbar Utility Pills */
+.toolbar-utility-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.utility-pill {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--mac-radius-pill);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--mac-border);
+  color: var(--mac-text);
+  font-family: var(--mac-font);
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: var(--mac-transition);
+}
+
+.utility-pill:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--mac-border-hover);
+}
+
+/* Shield Pill */
+.shield-pill .shield-count {
+  background: var(--mac-emerald);
+  color: #042F2E;
+  font-weight: 700;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: var(--mac-radius-pill);
+}
+
+/* VPN Pill */
+.vpn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #64748B;
+}
+
+.vpn-pill.active {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: var(--mac-emerald);
+}
+
+.vpn-pill.active .vpn-dot {
+  background-color: var(--mac-emerald);
+  box-shadow: 0 0 8px var(--mac-emerald);
+}
+
+/* Prisma Downloader Pill */
+.prisma-pill {
+  border-color: rgba(6, 182, 212, 0.4);
+  background: rgba(6, 182, 212, 0.08);
+  color: #38BDF8;
+}
+
+.prisma-pill:hover {
+  background: rgba(6, 182, 212, 0.16);
+  border-color: #38BDF8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+}
+
+.prisma-badge {
+  background: #0284C7;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: var(--mac-radius-pill);
+}
+
+/* KittDesk Pill */
+.kittdesk-pill {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 95, 70, 0.3));
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #34D399;
+}
+
+.kittdesk-pill:hover {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(6, 95, 70, 0.5));
+  border-color: var(--mac-emerald);
+  box-shadow: 0 0 12px var(--mac-emerald-glow);
+}
+
+/* ==========================================
+   Main Viewport & KittDesk Side Drawer
+   ========================================== */
+.browser-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+.webviews-container {
+  flex: 1;
+  position: relative;
+  background: #FFFFFF;
+}
+
+.tab-webview {
+  width: 100%;
+  height: 100%;
+  display: none;
+  border: none;
+}
+
+.tab-webview.active {
+  display: flex;
+}
+
+/* Integrated KittDesk macOS Drawer */
+.kittdesk-drawer {
+  width: 440px;
+  background: var(--mac-drawer-bg);
+  backdrop-filter: blur(36px) saturate(190%);
+  border-left: 1px solid var(--mac-border);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), width 0.32s ease;
+  z-index: 50;
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.4);
+}
+
+.kittdesk-drawer.closed {
+  transform: translateX(100%);
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+}
+
+.drawer-header {
+  height: 52px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--mac-border);
+}
+
+.drawer-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.drawer-mini-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+
+.drawer-title-text h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mac-emerald);
+}
+
+.drawer-title-text span {
+  font-size: 10.5px;
+  color: var(--mac-text-muted);
+}
+
+.drawer-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--mac-text-muted);
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: var(--mac-transition);
+}
+
+.drawer-close-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.drawer-content {
+  flex: 1;
+  overflow: hidden;
+}
+
+.kittdesk-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* ==========================================
+   macOS Popover Windows (Shields & VPN)
+   ========================================== */
+.mac-popover {
+  position: absolute;
+  top: 96px;
+  right: 18px;
+  width: 320px;
+  background: var(--mac-popover-bg);
+  backdrop-filter: blur(32px) saturate(200%);
+  border: 1px solid var(--mac-border-hover);
+  border-radius: var(--mac-radius-lg);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+  padding: 16px;
+  z-index: 200;
+  animation: popoverFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popoverFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.popover-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.popover-badge {
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: var(--mac-radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--mac-text-muted);
+}
+
+.popover-badge.green {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34D399;
+}
+
+.popover-divider {
+  height: 1px;
+  background: var(--mac-border);
+  margin: 12px 0;
+}
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.stat-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--mac-border);
+  border-radius: var(--mac-radius-md);
+  padding: 10px;
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--mac-emerald);
+}
+
+.stat-label {
+  font-size: 10.5px;
+  color: var(--mac-text-muted);
+}
+
+.popover-footer {
+  font-size: 11px;
+  color: var(--mac-text-muted);
+  line-height: 1.4;
+}
+
+/* macOS Toggle Switch */
+.mac-switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+}
+
+.mac-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #334155;
+  transition: .24s ease;
+  border-radius: 22px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 2px;
+  bottom: 2px;
+  background-color: white;
+  transition: .24s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+input:checked + .slider {
+  background-color: var(--mac-emerald);
+}
+
+input:checked + .slider:before {
+  transform: translateX(18px);
+}
+
+/* VPN Locations List */
+.vpn-locations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vpn-location-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--mac-radius-md);
+  cursor: pointer;
+  transition: var(--mac-transition);
+}
+
+.vpn-location-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.vpn-location-item.active {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.loc-flag {
+  font-size: 18px;
+}
+
+.loc-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.loc-name {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--mac-text);
+}
+
+.loc-meta {
+  font-size: 10.5px;
+  color: var(--mac-text-muted);
+}
+
+.loc-check {
+  color: var(--mac-emerald);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+
+/* ==========================================
+   Prisma Downloader Styles (macOS Style)
+   ========================================== */
+.prisma-popover {
+  width: 380px;
+}
+
+.prisma-nav-tabs {
+  display: flex;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 3px;
+  border-radius: var(--mac-radius-md);
+  margin-bottom: 12px;
+  gap: 2px;
+}
+
+.prisma-tab-btn {
+  flex: 1;
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  color: var(--mac-text-muted);
+  font-family: var(--mac-font);
+  font-size: 11.5px;
+  font-weight: 500;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: var(--mac-transition);
+}
+
+.prisma-tab-btn.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.prisma-tab-panel {
+  min-height: 140px;
+}
+
+.prisma-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  text-align: center;
+  gap: 6px;
+}
+
+.empty-icon {
+  font-size: 32px;
+  opacity: 0.8;
+  margin-bottom: 4px;
+}
+
+.prisma-empty-state p {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mac-text);
+}
+
+.prisma-empty-state small {
+  font-size: 11px;
+  color: var(--mac-text-muted);
+  line-height: 1.4;
+}
+
+/* Prisma Active Download Item */
+.prisma-download-item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--mac-border);
+  border-radius: var(--mac-radius-md);
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dl-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dl-filename {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--mac-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+}
+
+.dl-speed-badge {
+  font-size: 11px;
+  color: #38BDF8;
+  font-weight: 600;
+}
+
+.dl-progress-bar-container {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.dl-progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0284C7, #38BDF8);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.dl-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--mac-text-muted);
+}
+
+/* Prisma Inputs & Buttons */
+.prisma-input-group {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.prisma-input-group label {
+  font-size: 11.5px;
+  color: var(--mac-text-muted);
+}
+
+.prisma-input {
+  width: 100%;
+  background: rgba(11, 15, 23, 0.75);
+  border: 1px solid var(--mac-border);
+  border-radius: var(--mac-radius-sm);
+  padding: 8px 10px;
+  color: var(--mac-text);
+  font-family: var(--mac-font);
+  font-size: 12px;
+  outline: none;
+  transition: var(--mac-transition);
+}
+
+.prisma-input:focus {
+  border-color: #38BDF8;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+}
+
+.prisma-format-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: var(--mac-text-muted);
+}
+
+.prisma-format-selector label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.btn-prisma-action {
+  width: 100%;
+  padding: 9px;
+  background: linear-gradient(135deg, #0284C7, #0369A1);
+  border: none;
+  border-radius: var(--mac-radius-md);
+  color: #FFFFFF;
+  font-family: var(--mac-font);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--mac-transition);
+}
+
+.btn-prisma-action:hover {
+  background: linear-gradient(135deg, #0EA5E9, #0284C7);
+  box-shadow: 0 2px 12px rgba(14, 165, 233, 0.35);
+}
+
+.prisma-footer {
+  margin-top: 10px;
+}
+
+
+/* ==========================================
+   Classic Chrome Style Tab Strip
+   ========================================== */
+.mac-titlebar {
+  height: 44px;
+  background: #0B0F17;
+  padding: 0 14px;
+  align-items: flex-end; /* Chrome tabs touch the bottom edge */
+}
+
+.traffic-lights {
+  margin-bottom: 12px;
+}
+
+.mac-app-branding {
+  margin-bottom: 11px;
+}
+
+.tab-strip-container {
+  height: 38px;
+  align-items: flex-end;
+  margin-left: 12px;
+}
+
+.tab-strip {
+  height: 38px;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.browser-tab {
+  height: 34px;
+  padding: 0 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: none;
+  border-radius: 9px 9px 0 0;
+  color: var(--mac-text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 160px;
+  max-width: 240px;
+  position: relative;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.browser-tab:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+
+.browser-tab.active {
+  height: 36px;
+  background: var(--mac-toolbar-bg);
+  border-color: rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid var(--mac-toolbar-bg); /* Seamless connection to toolbar */
+  color: #FFFFFF;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.35);
+  z-index: 10;
+}
+
+.tab-favicon {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+
+.new-tab-btn {
+  margin-bottom: 5px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+
+/* ==========================================
+   Bookmarks Bar (Chrome Style)
+   ========================================== */
+.mac-bookmarks-bar {
+  height: 32px;
+  background: rgba(18, 25, 40, 0.85);
+  border-bottom: 1px solid var(--mac-border);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  z-index: 80;
+}
+
+.mac-bookmarks-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.bookmark-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  color: var(--mac-text-muted);
+  cursor: pointer;
+  transition: var(--mac-transition);
+  white-space: nowrap;
+}
+
+.bookmark-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--mac-text);
+}
+
+.bm-icon {
+  font-size: 12px;
+}
+
+.bookmarks-dynamic {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.star-active {
+  fill: #F59E0B !important;
+  color: #F59E0B !important;
+}
+
+/* ==========================================
+   KittDesk APK Helper Banner
+   ========================================== */
+.apk-helper-banner {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 78, 59, 0.3));
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: var(--mac-radius-sm);
+  padding: 10px 12px;
+  margin: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.apk-helper-text strong {
+  display: block;
+  font-size: 11.5px;
+  color: #34D399;
+}
+
+.apk-helper-text span {
+  font-size: 10px;
+  color: var(--mac-text-muted);
+}
+
+.btn-apk-download {
+  padding: 6px 12px;
+  background: var(--mac-emerald);
+  border: none;
+  border-radius: 6px;
+  color: #022C22;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--mac-transition);
+}
+
+.btn-apk-download:hover {
+  background: #34D399;
+  box-shadow: 0 2px 8px var(--mac-emerald-glow);
+}
+
+/* ==========================================
+   Settings Popover Styles
+   ========================================== */
+.settings-popover {
+  width: 360px;
+}
+
+.popover-close-x {
+  background: none;
+  border: none;
+  color: var(--mac-text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.popover-close-x:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.setting-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.setting-info strong {
+  font-size: 12px;
+  color: var(--mac-text);
+}
+
+.setting-info small {
+  font-size: 10.5px;
+  color: var(--mac-text-muted);
+}
+
+.setting-select {
+  background: rgba(11, 15, 23, 0.85);
+  border: 1px solid var(--mac-border);
+  color: var(--mac-text);
+  font-size: 11.5px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  outline: none;
+}
+
+.btn-setting-action {
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--mac-border);
+  border-radius: 6px;
+  color: var(--mac-text);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.btn-setting-action:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.settings-extensions-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.extension-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--mac-border);
+  border-radius: 6px;
+}
+
+.ext-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  background: #0284C7;
+  color: white;
+  border-radius: 4px;
+}
+
+.ext-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.ext-name {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--mac-text);
+}
+
+.ext-status {
+  font-size: 10px;
+  color: #34D399;
+}
+
+.btn-load-extension {
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  color: var(--mac-text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  transition: var(--mac-transition);
+}
+
+.btn-load-extension:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.btn-open-downloads {
+  width: 100%;
+  padding: 7px;
+  margin-bottom: 8px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 6px;
+  color: #38BDF8;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--mac-transition);
+}
+
+.btn-open-downloads:hover {
+  background: rgba(56, 189, 248, 0.22);
+}
+
+
+/* ==========================================
+   Profile Chooser Modal (Chrome-Style)
+   ========================================== */
+.profile-pill {
+  padding: 0 10px 0 4px;
+  gap: 8px;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.profile-avatar-img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--mac-emerald);
+}
+
+.profile-modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(4, 6, 11, 0.88);
+  backdrop-filter: blur(28px) saturate(180%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: popoverFadeIn 0.22s ease;
+}
+
+.profile-modal-window {
+  width: 90%;
+  max-width: 920px;
+  max-height: 88vh;
+  background: #101726;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7);
+  overflow-y: auto;
+}
+
+.profile-modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  color: var(--mac-text-muted);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  transition: var(--mac-transition);
+}
+
+.profile-modal-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.profile-modal-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.profile-modal-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 16px var(--mac-emerald-glow);
+}
+
+.profile-modal-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+}
+
+.profile-modal-header p {
+  font-size: 13px;
+  color: var(--mac-text-muted);
+  max-width: 580px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* Profiles Grid */
+.profile-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+  max-height: 48vh;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.profile-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--mac-border);
+  border-radius: 14px;
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--mac-transition);
+  position: relative;
+}
+
+.profile-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--mac-emerald);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.profile-card-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.profile-card-initial {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #047857, #10B981);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.profile-card-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+}
+
+.profile-card-sub {
+  font-size: 11px;
+  color: var(--mac-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+}
+
+.profile-import-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(16, 185, 129, 0.2);
+  color: #34D399;
+}
+
+/* Modal Footer */
+.profile-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--mac-border);
+  padding-top: 18px;
+}
+
+.btn-guest-mode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--mac-border);
+  border-radius: var(--mac-radius-pill);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--mac-transition);
+}
+
+.btn-guest-mode:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.profile-startup-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--mac-text-muted);
+}
+
+/* ==========================================
+   Incognito Mode Styling
+   ========================================== */
+.browser-tab.incognito-tab {
+  background: rgba(88, 28, 135, 0.25);
+  border-color: rgba(168, 85, 247, 0.35);
+  color: #E9D5FF;
+}
+
+.browser-tab.incognito-tab:hover {
+  background: rgba(88, 28, 135, 0.4);
+  color: #FFFFFF;
+}
+
+.browser-tab.incognito-tab.active {
+  background: rgba(126, 34, 206, 0.45);
+  border-color: #C084FC;
+  color: #FFFFFF;
+  box-shadow: 0 2px 12px rgba(168, 85, 247, 0.35);
+}
+
+.incognito-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(147, 51, 234, 0.25);
+  border: 1px solid rgba(168, 85, 247, 0.5);
+  color: #E9D5FF;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--mac-radius-pill);
+  margin-right: 6px;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   History Modal & Items Styling
+   ========================================== */
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: var(--mac-transition);
+}
+
+.history-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(56, 189, 248, 0.3);
+  transform: translateX(2px);
+}
+
+.history-item-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  flex: 1;
+}
+
+.history-favicon {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.history-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.history-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #F1F5F9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-url {
+  font-size: 11px;
+  color: var(--mac-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.history-item-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 12px;
+  flex-shrink: 0;
+}
+
+.history-time {
+  font-size: 11px;
+  color: var(--mac-text-muted);
+}
+
+.history-delete-btn {
+  background: transparent;
+  border: none;
+  color: #94A3B8;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: var(--mac-transition);
+}
+
+.history-delete-btn:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #EF4444;
+}
+
+.history-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  color: var(--mac-text-muted);
+  text-align: center;
+}
+
+.history-empty-state span {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+

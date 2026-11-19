@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KittDesk - Transfer File, Layar &amp; Kontrol</title>
+  <link rel="icon" type="image/png" href="icons/favicon-32.png">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="KITTDesk Logo" class="brand-logo">
+        <div class="brand-info">
+          <h1 class="brand-title"><span class="brand-kitt">KITT</span><span class="brand-desk">Desk</span></h1>
+          <span class="brand-sub">Transfer File, Layar &amp; Kontrol</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="toggleSettingsBtn" class="btn-icon" title="Pengaturan Koneksi & Pairing" aria-label="Pengaturan">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Status Bar -->
+    <div class="status-bar" id="statusBar">
+      <div class="status-indicator">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-text" id="statusText">Terputus</span>
+      </div>
+      <div class="device-pill" id="devicePill" style="display:none;">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+          <line x1="12" y1="18" x2="12" y2="18"></line>
+        </svg>
+        <span id="deviceName">HP</span>
+      </div>
+    </div>
+
+    <!-- Connection & Pairing Panel (Collapsible) -->
+    <section class="card settings-card" id="settingsPanel">
+      <div class="card-header">
+        <h2 class="card-title">Koneksi & Pairing</h2>
+        <span class="badge" id="protocolBadge">v1 /ws</span>
+      </div>
+      <div class="card-body">
+        <div class="form-row">
+          <div class="form-group flex-2">
+            <label for="ipInput">IP HP (di WiFi yang sama)</label>
+            <input type="text" id="ipInput" placeholder="Contoh: 192.168.1.15" spellcheck="false">
+          </div>
+          <div class="form-group flex-1">
+            <label for="portInput">Port</label>
+            <input type="number" id="portInput" value="8765" placeholder="8765">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="tokenInput">Token Pairing (32 Karakter Hex)</label>
+          <div class="input-with-button">
+            <input type="text" id="tokenInput" placeholder="Masukkan token dari HP atau buat baru" spellcheck="false">
+            <button id="genTokenBtn" class="btn btn-secondary btn-sm" title="Generate Token Acak">Acak</button>
+          </div>
+        </div>
+
+        <div class="form-checkbox">
+          <label>
+            <input type="checkbox" id="autoConnectCheckbox" checked>
+            <span>Hubungkan otomatis saat dibuka</span>
+          </label>
+        </div>
+
+        <div class="btn-group">
+          <button id="connectBtn" class="btn btn-primary flex-1">Hubungkan</button>
+          <button id="disconnectBtn" class="btn btn-danger" style="display:none;">Putuskan</button>
+          <button id="showQrBtn" class="btn btn-secondary" title="Tampilkan QR Token">QR Token</button>
+        </div>
+
+        <!-- Extension QR Display Container -->
+        <div class="qr-container" id="qrContainer" style="display:none;">
+          <p class="qr-hint">Pindai QR ini dari HP Anda dengan tombol "Pindai QR" di aplikasi Android:</p>
+          <div class="qr-canvas-wrap">
+            <canvas id="qrCanvas"></canvas>
+          </div>
+          <span class="qr-token-label" id="qrTokenLabel"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen Mirroring Section (Tahap 2) -->
+    <section class="card mirror-card" id="mirrorSection">
+      <div class="card-header mirror-header">
+        <div class="mirror-title-wrap">
+          <h2 class="card-title">Mirroring Layar HP</h2>
+          <span class="badge" id="mirrorResolutionBadge" style="display:none;">720x1600</span>
+        </div>
+        <div class="mirror-header-controls">
+          <button id="screenshotBtn" class="btn-icon" title="Ambil Screenshot Layar (PNG)" style="display:none;" aria-label="Screenshot">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+          </button>
+          <button id="toggleMirrorBtn" class="btn btn-primary btn-sm">Mulai Mirroring</button>
+        </div>
+      </div>
+
+      <!-- Mirroring Canvas Viewport -->
+      <div class="mirror-canvas-wrapper" id="mirrorCanvasWrapper" style="display:none;">
+        <canvas id="mirrorCanvas" tabindex="0" title="Klik, geser, scroll, atau ketik langsung ke layar HP"></canvas>
+        <div class="mirror-hud" id="mirrorHud">
+          <span id="mirrorFps">0 FPS</span>
+          <span class="hud-sep">•</span>
+          <span id="mirrorLatency">~0 ms</span>
+        </div>
+      </div>
+
+      <!-- Remote Control Toolbar (Tahap 3) -->
+      <div class="mirror-control-bar" id="mirrorControlBar">
+        <div class="control-switch-wrap">
+          <label class="control-toggle-label" title="Aktifkan kontrol klik, geser, dan ketik ke HP">
+            <input type="checkbox" id="toggleRemoteControl">
+            <span class="control-toggle-text">Kontrol HP</span>
+          </label>
+          <span class="control-badge" id="controlBadge">Mati</span>
+        </div>
+        <div class="control-nav-buttons" id="controlNavButtons">
+          <button id="btnNavBack" class="btn-nav" title="Kembali (Back) - atau klik kanan pada layar">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Back</span>
+          </button>
+          <button id="btnNavHome" class="btn-nav" title="Layar Utama (Home)">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>Home</span>
+          </button>
+          <button id="btnNavRecents" class="btn-nav" title="Aplikasi Terakhir (Recents)">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+            </svg>
+            <span>Recents</span>
+          </button>
+          <button id="btnNavNotif" class="btn-nav" title="Buka Tirai Notifikasi">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Standby Placeholder -->
+      <div class="mirror-placeholder" id="mirrorPlaceholder">
+        <div class="placeholder-icon">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+            <line x1="12" y1="18" x2="12" y2="18"></line>
+          </svg>
+        </div>
+        <p class="placeholder-title">Layar HP Belum Ditampilkan</p>
+        <p class="placeholder-sub">Klik tombol "Mulai Mirroring" untuk melihat layar HP Anda secara real-time.</p>
+      </div>
+    </section>
+
+    <!-- Active Transfer Progress Bar -->
+    <div class="transfer-banner" id="transferBanner" style="display:none;">
+      <div class="transfer-info">
+        <span class="transfer-filename" id="transferFilename">Mengirim file...</span>
+        <span class="transfer-percent" id="transferPercent">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBarFill" style="width: 0%;"></div>
+      </div>
+      <div class="transfer-meta">
+        <span id="transferSize">0 KB / 0 KB</span>
+        <button id="cancelTransferBtn" class="btn-link text-danger">Batal</button>
+      </div>
+    </div>
+
+    <!-- Dropzone Area -->
+    <section class="dropzone" id="dropzone" tabindex="0" role="region" aria-label="Dropzone Transfer File">
+      <div class="dropzone-content">
+        <div class="dropzone-icon">
+          <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+        </div>
+        <p class="dropzone-title">Tarik & Lepas File ke Sini</p>
+        <p class="dropzone-sub">atau tarik teks langsung dari halaman web</p>
+        <button id="browseFileBtn" class="btn btn-outline btn-sm">Pilih File dari Laptop</button>
+        <input type="file" id="fileInput" multiple style="display:none;">
+      </div>
+    </section>
+
+    <!-- Quick Text Area -->
+    <section class="card text-card">
+      <div class="card-header">
+        <h2 class="card-title">Kirim Teks ke HP</h2>
+        <span class="text-char-count" id="charCount">0 karakter</span>
+      </div>
+      <div class="card-body">
+        <textarea id="textInput" placeholder="Ketik atau tempel teks di sini (tautan, catatan, pesan)..." rows="3"></textarea>
+        <div class="text-card-footer">
+          <span class="shortcut-hint">Tekan <kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+          <button id="sendTextBtn" class="btn btn-primary btn-sm">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+            Kirim Teks
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- History & Activity Section -->
+    <section class="history-section">
+      <div class="history-header">
+        <div class="history-tabs">
+          <button class="tab-btn active" data-filter="all">Semua</button>
+          <button class="tab-btn" data-filter="file">File</button>
+          <button class="tab-btn" data-filter="text">Teks</button>
+        </div>
+        <button id="clearHistoryBtn" class="btn-link" title="Hapus semua riwayat">Bersihkan</button>
+      </div>
+
+      <div class="history-list" id="historyList">
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <p class="empty-title">Belum Ada Riwayat</p>
+          <p class="empty-sub">Kirim file/teks atau terima kiriman Share dari HP Anda.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="qrcode.min.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

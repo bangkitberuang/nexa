@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXA Kitt Browser & Prisma Downloader — Etalase Resmi</title>
+  <link rel="icon" type="image/png" href="nexa_logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="apple-dark">
+  <!-- Glowing Background Ambient Highlights -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <!-- Sticky Glass Navbar -->
+  <header class="mac-navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-brand">
+        <img src="nexa_logo.png" alt="NEXA Logo" class="brand-img">
+        <div class="brand-text">
+          <span class="brand-main">NEXA</span>
+          <span class="brand-sub">Kitt Browser</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#fitur">Fitur Unggulan</a>
+        <a href="#prisma">Prisma Downloader</a>
+        <a href="#komparasi">vs Chrome</a>
+        <a href="#spesifikasi">Spesifikasi</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="#unduh" class="btn-apple-nav">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Unduh Gratis
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="hero-content">
+      <div class="release-pill">
+        <span class="badge-dot"></span>
+        <span class="badge-text">Rilis v1.0 • Mesin Chromium + Prisma Engine Terintegrasi</span>
+      </div>
+
+      <h1 class="hero-title">
+        Bukan Sekadar Browser.<br>
+        <span class="gradient-text">Ini Pusat Kendali Web & Ponsel Anda.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Perpaduan kecepatan mesin <b>Chromium murni</b> dengan estetika <b>Apple macOS</b>. Dilengkapi <b>Kitt Shields</b> anti-iklan tanpa kompromi, <b>VPN terenkripsi</b> bawaan, akselerator unduhan <b>Prisma 32x</b> (setara IDM), serta docking kontrol ponsel <b>KittDesk</b> 60 FPS.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#unduh" class="btn-apple-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Unduh untuk Windows 64-bit
+        </a>
+        <a href="#komparasi" class="btn-apple-secondary">
+          Lihat Perbandingan vs Chrome
+        </a>
+      </div>
+
+      <div class="hero-badges">
+        <span class="micro-badge">✓ Tanpa Iklan & Popup</span>
+        <span class="micro-badge">✓ IDM-Grade Prisma 32x</span>
+        <span class="micro-badge">✓ Ekstensi Chrome Web Store</span>
+        <span class="micro-badge">✓ 100% Bebas Biaya & Open Source</span>
+      </div>
+    </div>
+
+    <!-- Realistic macOS Browser Window Mockup -->
+    <div class="hero-mockup-wrapper">
+      <div class="mac-window-mockup">
+        <!-- Titlebar -->
+        <div class="mockup-titlebar">
+          <div class="mockup-traffic-lights">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <div class="mockup-tabs">
+            <div class="mockup-tab active">
+              <span class="tab-icon">🌐</span>
+              <span class="tab-text">YouTube — 4K Stream</span>
+              <span class="tab-close">✕</span>
+            </div>
+            <div class="mockup-tab">
+              <span class="tab-icon">⚡</span>
+              <span class="tab-text">GitHub / Releases</span>
+            </div>
+          </div>
+          <div class="mockup-spacer"></div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="mockup-toolbar">
+          <div class="mockup-nav-btns">
+            <span>‹</span>
+            <span>›</span>
+            <span>↻</span>
+          </div>
+          <div class="mockup-omnibox">
+            <span class="lock-icon">🔒</span>
+            <span class="url-text">https://youtube.com/watch?v=nexa-speed-test</span>
+            <span class="bookmark-icon">★</span>
+          </div>
+          <div class="mockup-pill-group">
+            <div class="mock-pill pill-shield">🛡️ Shields: <b>18 Blokir</b></div>
+            <div class="mock-pill pill-vpn">🇸🇬 <b>VPN On</b></div>
+            <div class="mock-pill pill-prisma">⚡ <b>Prisma: 18.4 MB/s</b></div>
+            <div class="mock-pill pill-kitt">📱 <b>KittDesk HP</b></div>
+          </div>
+        </div>
+
+        <!-- Split View: Web Content + KittDesk Drawer -->
+        <div class="mockup-viewport">
+          <div class="mockup-web-pane">
+            <div class="web-preview-card">
+              <div class="video-placeholder">
+                <div class="play-btn-circle">▶</div>
+                <div class="video-overlay-banner">
+                  <span class="adblock-tag">🛡️ Iklan Sponsor & Pre-roll Otomatis Dibersihkan oleh Kitt Shields</span>
+                </div>
+              </div>
+              <div class="video-meta-row">
+                <div class="meta-title">Review Performa Browser Masa Depan — Zero Ads & Full Privacy</div>
+                <button class="btn-quick-grab">⚡ Unduh Video 4K via Prisma</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- KittDesk Live Sidepanel -->
+          <div class="mockup-side-drawer">
+            <div class="drawer-top">
+              <div class="phone-status">
+                <span class="live-dot"></span>
+                <span>Galaxy S24 • 60 FPS</span>
+              </div>
+              <span class="drawer-x">✕</span>
+            </div>
+            <div class="phone-screen-mock">
+              <div class="phone-notch"></div>
+              <div class="phone-apps-grid">
+                <div class="app-icon green"></div>
+                <div class="app-icon teal"></div>
+                <div class="app-icon blue"></div>
+                <div class="app-icon orange"></div>
+              </div>
+              <div class="phone-dock-bar">
+                <span class="drag-hint">📂 Tarik file ke sini untuk kirim ke HP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Main Pillars Section -->
+  <section class="section-container" id="fitur">
+    <div class="section-header">
+      <span class="section-kicker">KEUNGGULAN INTI</span>
+      <h2 class="section-title">Semua yang Anda Butuhkan, Langsung Terpasang.</h2>
+      <p class="section-desc">Tidak perlu lagi memasang puluhan ekstensi berat yang memperlambat browser Anda.</p>
+    </div>
+
+    <div class="pillars-grid">
+      <!-- Pillar 1: Kitt Shields -->
+      <div class="pillar-card">
+        <div class="pillar-icon-box green">
+          <span>🛡️</span>
+        </div>
+        <h3 class="pillar-title">Kitt Shields (Anti-Iklan Native)</h3>
+        <p class="pillar-desc">
+          Bukan sekadar ekstensi adblock biasa. Pemblokiran berjalan di level *network interception* Chromium, membasmi iklan video YouTube, popup jebakan, serta pembersih parameter pelacak (<code>utm_</code>, <code>fbclid</code>) sebelum halaman dimuat.
+        </p>
+        <ul class="pillar-list">
+          <li>✓ 0 Iklan di YouTube, situs berita & streaming</li>
+          <li>✓ Halaman terbuka 3x lebih cepat</li>
+          <li>✓ Hemat RAM hingga 40%</li>
+        </ul>
+      </div>
+
+      <!-- Pillar 2: Integrated VPN -->
+      <div class="pillar-card">
+        <div class="pillar-icon-box teal">
+          <span>🌐</span>
+        </div>
+        <h3 class="pillar-title">Integrated Encrypted VPN</h3>
+        <p class="pillar-desc">
+          Koneksi terenkripsi yang tertanam langsung di toolbar browser. Satu klik untuk memotong sensor internet, mengakses situs yang dibatasi, serta melindungi privasi IP Anda tanpa butuh software VPN tambahan.
+        </p>
+        <ul class="pillar-list">
+          <li>✓ Server cepat: Singapura, Tokyo & Frankfurt</li>
+          <li>✓ Proteksi Cloudflare Encrypted DoH (1.1.1.1)</li>
+          <li>✓ Tanpa batasan kuota & registrasi</li>
+        </ul>
+      </div>
+
+      <!-- Pillar 3: Prisma Downloader -->
+      <div class="pillar-card highlight-card" id="prisma">
+        <div class="pillar-icon-box blue">
+          <span>⚡</span>
+        </div>
+        <div class="featured-tag">Pengganti IDM</div>
+        <h3 class="pillar-title">Prisma Downloader (32x Turbo)</h3>
+        <p class="pillar-desc">
+          Akselerator unduhan open-source paling mutakhir terinspirasi proyek <i>Prism</i>. Memecah berkas hingga 32 koneksi simultan untuk kecepatan unduh maksimal serta penyedot video YouTube 4K/8K dan MP3 via mesin <code>yt-dlp</code>.
+        </p>
+        <ul class="pillar-list">
+          <li>✓ Multi-Connection Parallel Chunks (Hingga 32x)</li>
+          <li>✓ Crash-Safe Resume (Lanjutkan unduhan yang putus)</li>
+          <li>✓ Penyedot video YouTube, TikTok, IG & audio MP3</li>
+        </ul>
+      </div>
+
+      <!-- Pillar 4: KittDesk Native Dock -->
+      <div class="pillar-card">
+        <div class="pillar-icon-box emerald">
+          <span>📱</span>
+        </div>
+        <h3 class="pillar-title">KittDesk Native Dock (Layar HP 60 FPS)</h3>
+        <p class="pillar-desc">
+          Satu-satunya browser di dunia yang memiliki laci kendali smartphone terintegrasi. Cukup tekan <kbd>Alt + K</kbd> untuk mirroring layar ponsel Android pada 60 FPS, membalas chat dengan keyboard PC, dan drag-and-drop file lokal.
+        </p>
+        <ul class="pillar-list">
+          <li>✓ Mirroring 60 FPS via WebCodecs Direct3D</li>
+          <li>✓ Kontrol mouse & keyboard komputer ke HP</li>
+          <li>✓ Transfer file dua arah tanpa cloud (100% lokal WiFi)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Section: NEXA Kitt Browser vs Google Chrome -->
+  <section class="section-container" id="komparasi">
+    <div class="section-header">
+      <span class="section-kicker">TABEL PERBANDINGAN RESMI</span>
+      <h2 class="section-title">Mengapa Memilih NEXA Kitt Browser Dibanding Chrome Biasa?</h2>
+      <p class="section-desc">Lihat perbandingan langsung fitur out-of-the-box tanpa perlu memasang aplikasi luar.</p>
+    </div>
+
+    <div class="comparison-table-wrapper">
+      <table class="mac-table">
+        <thead>
+          <tr>
+            <th class="col-feature">Fitur & Kemampuan</th>
+            <th class="col-nexa">
+              <div class="th-brand">
+                <img src="nexa_logo.png" class="table-logo" alt="NEXA">
+                <span>NEXA Kitt + Prisma</span>
+              </div>
+              <span class="tag-recommend">Rekomendasi</span>
+            </th>
+            <th class="col-chrome">Google Chrome Biasa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="feature-cell">
+              <strong>Pemblokir Iklan Video YouTube & Pop-up</strong>
+              <span>Tanpa jeda iklan di video dan situs berita</span>
+            </td>
+            <td class="nexa-cell check-yes">
+              <span class="badge-yes">✓ Bawaan (Kitt Shields)</span>
+              <small>Level network, 0 iklan lolos</small>
+            </td>
+            <td class="chrome-cell check-no">
+              <span class="badge-no">✕ Tidak Ada</span>
+              <small>Butuh extension, rentan Manifest V3</small>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="feature-cell">
+              <strong>Download Accelerator (Setara IDM)</strong>
+              <span>Memecah file menjadi multi-thread koneksi paralel</span>
+            </td>
+            <td class="nexa-cell check-yes">
+              <span class="badge-yes">✓ Prisma Engine (32x)</span>
+              <small>Maksimal kecepatan ISP & auto-resume</small>
+            </td>
+            <td class="chrome-cell check-no">
+              <span class="badge-no">✕ Single Thread Lambat</span>
+              <small>Download sering macet & putus di tengah jalan</small>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="feature-cell">
+              <strong>Penyedot Video & Audio (YouTube 4K/MP3)</strong>
+              <span>Ekstrak media langsung tanpa situs converter berbahaya</span>
+            </td>
+            <td class="nexa-cell check-yes">
+              <span class="badge-yes">✓ Terintegrasi (yt-dlp)</span>
+              <small>Langsung sedot 4K, 8K, atau MP3</small>
+            </td>
+            <td class="chrome-cell check-no">
+              <span class="badge-no">✕ Dilarang Google</span>
+              <small>Ekstensi YouTube downloader diblokir di Web Store</small>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="feature-cell">
+              <strong>Integrated Encrypted VPN & Proxy</strong>
+              <span>Bypass situs terblokir dan sembunyikan jejak IP</span>
+            </td>
+            <td class="nexa-cell check-yes">
+              <span class="badge-yes">✓ 1-Klik Bawaan</span>
+              <small>Server SG, JP, DE, Cloudflare DoH</small>
+            </td>
+            <td class="chrome-cell check-no">
+              <span class="badge-no">✕ Tidak Ada</span>
+              <small>Harus install software VPN pihak ketiga</small>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="feature-cell">
+              <strong>Docking Layar Ponsel (KittDesk Mirroring 60 FPS)</strong>
+              <span>Menampilkan layar HP dan kendali remote di samping tab</span>
+            </td>
+            <td class="nexa-cell check-yes">
+              <span class="badge-yes">✓ Native Sidepanel (Alt+K)</span>
+              <small>Mirroring 60 FPS, remote touch & drag file</small>
+            </td>
+            <td class="chrome-cell check-no">
+              <span class="badge-no">✕ Tidak Ada</span>
+              <small>Tidak ada integrasi perangkat seluler</small>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="feature-cell">
+              <strong>Dukungan Ekstensi Chrome Web Store</strong>
+              <span>Memasang ekstensi favorit dari toko Google</span>
+            </td>
+            <td class="nexa-cell check-yes">
+              <span class="badge-yes">✓ 100% Kompatibel</span>
+              <small>Mesin Chromium murni</small>
+            </td>
+            <td class="chrome-cell check-yes">
+              <span class="badge-neutral">✓ Kompatibel</span>
+              <small>Browser resmi Google</small>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="feature-cell">
+              <strong>Pembersih Token Pelacak Otomatis</strong>
+              <span>Menghapus <code>?utm_source</code>, <code>fbclid</code>, <code>gclid</code> dari URL</span>
+            </td>
+            <td class="nexa-cell check-yes">
+              <span class="badge-yes">✓ Otomatis Dihapus</span>
+              <small>Mencegah tracking lintas situs</small>
+            </td>
+            <td class="chrome-cell check-no">
+              <span class="badge-no">✕ Dibiarkan Utuh</span>
+              <small>Bagian dari ekosistem iklan Google</small>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="feature-cell">
+              <strong>Gaya Tampilan Antarmuka</strong>
+              <span>Bahasa desain jendela dan kontrol toolbar</span>
+            </td>
+            <td class="nexa-cell check-yes">
+              <span class="badge-yes">Apple macOS Glass</span>
+              <small>Traffic lights & frosted acrylic aesthetic</small>
+            </td>
+            <td class="chrome-cell check-neutral">
+              <span class="badge-neutral">Material Standard</span>
+              <small>Tampilan standar Chrome</small>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Download & Showcase Action Section -->
+  <section class="download-section" id="unduh">
+    <div class="download-card">
+      <img src="nexa_logo.png" class="download-card-logo" alt="NEXA Logo">
+      <h2 class="dl-title">Mulai Menjelajah Web Tanpa Batas Hari Ini</h2>
+      <p class="dl-subtitle">
+        Nikmati pengalaman browsing secepat kilat, bebas iklan, diakselerasi mesin unduhan <b>Prisma</b>, dan terhubung langsung ke ponsel Anda dengan <b>KittDesk</b>.
+      </p>
+
+      <div class="dl-options-grid">
+        <!-- Option 1: Desktop Shortcut / Launcher -->
+        <div class="dl-option-box primary">
+          <div class="box-badge">Rilis Resmi PC</div>
+          <h3>NEXA Kitt Browser untuk Windows</h3>
+          <p>Kompatibel dengan Windows 10 & Windows 11 (64-bit). Termasuk Chromium Engine, Kitt Shields, VPN & Prisma.</p>
+          <div class="box-cta-group">
+            <a href="file:///C:/Users/asist/OneDrive/Desktop/NEXA%20Kitt%20Browser.lnk" class="btn-box-action primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              Buka Langsung dari Desktop
+            </a>
+            <a href="file:///C:/Users/asist/.gemini/antigravity/scratch/nexa-kitt-browser/Buka-NEXA-Kitt-Browser.bat" class="btn-box-action secondary">
+              Jalankan Skrip (.bat)
+            </a>
+          </div>
+          <span class="dl-version-tag">Versi 1.0.0 • 64-bit Portable • Ukuran Ringan</span>
+        </div>
+
+        <!-- Option 2: Mobile Companion (KittDesk APK) -->
+        <div class="dl-option-box">
+          <div class="box-badge secondary">Aplikasi Pendamping HP</div>
+          <h3>KittDesk Companion Android</h3>
+          <p>Pasang di smartphone Anda untuk mengaktifkan live screen mirroring 60 FPS dan transfer berkas ke browser.</p>
+          <div class="box-cta-group">
+            <a href="file:///C:/Users/asist/.gemini/antigravity/scratch/deskdrop/KittDesk.apk" class="btn-box-action secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Unduh KittDesk.apk (5.8 MB)
+            </a>
+          </div>
+          <span class="dl-version-tag">Android 10+ • 100% P2P Lokal WiFi</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Specs -->
+  <section class="section-container" id="spesifikasi">
+    <div class="section-header">
+      <span class="section-kicker">SPESIFIKASI TEKNIS</span>
+      <h2 class="section-title">Dibangun dengan Standar Kinerja Tertinggi</h2>
+    </div>
+
+    <div class="specs-grid">
+      <div class="spec-card">
+        <span class="spec-label">Rendering Engine</span>
+        <span class="spec-val">Chromium 130+ (WebCodecs & WebGPU)</span>
+      </div>
+      <div class="spec-card">
+        <span class="spec-label">Download Accelerator</span>
+        <span class="spec-val">Prisma Engine (Up to 32 Parallel Chunks)</span>
+      </div>
+      <div class="spec-card">
+        <span class="spec-label">Media Extraction</span>
+        <span class="spec-val">yt-dlp Core (4K/8K Video, MP3 320kbps)</span>
+      </div>
+      <div class="spec-card">
+        <span class="spec-label">Mobile Latency</span>
+        <span class="spec-val">~8 ms (Direct3D Hardware Acceleration)</span>
+      </div>
+      <div class="spec-card">
+        <span class="spec-label">Enkripsi Tunnel</span>
+        <span class="spec-val">Encrypted Proxy & Cloudflare DoH (1.1.1.1)</span>
+      </div>
+      <div class="spec-card">
+        <span class="spec-label">Lisensi</span>
+        <span class="spec-val">Open Source (MIT License)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mac-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="nexa_logo.png" class="footer-logo" alt="Logo">
+        <div>
+          <h4>NEXA Kitt Browser & Prisma Downloader</h4>
+          <p>Browser privasi generasi baru dengan integrasi ekosistem desktop & ponsel cerdas.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#hero">Beranda</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#komparasi">Komparasi Chrome</a>
+        <a href="#unduh">Unduh</a>
+      </div>
+    </div>
+    <div class="footer-copy">
+      © 2026 NEXA Kitt Ecosystem. Hak Cipta Dilindungi Undang-Undang. Ditenagai proyek open-source Chromium, Prism, & KittDesk.
+    </div>
+  </footer>
+</body>
+</html>

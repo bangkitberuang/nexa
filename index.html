@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXA Kitt Browser</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="mac-os-theme">
+  <!-- macOS Unified Window Header -->
+  <header class="mac-titlebar">
+    <!-- Traffic Lights Controls (macOS) -->
+    <div class="traffic-lights">
+      <button class="traffic-btn btn-close" id="winClose" title="Tutup"></button>
+      <button class="traffic-btn btn-minimize" id="winMinimize" title="Kecilkan"></button>
+      <button class="traffic-btn btn-maximize" id="winMaximize" title="Perbesar"></button>
+    </div>
+
+    <!-- App Brand & Title -->
+    <div class="mac-app-branding">
+      <img src="assets/nexa_logo.png" alt="NEXA Logo" class="nexa-brand-icon">
+      <span class="nexa-brand-text">NEXA</span>
+      <span class="nexa-brand-tag">Kitt Browser</span>
+    </div>
+
+    <!-- macOS Tab Bar (Safari / Arc style) -->
+    <div class="tab-strip-container">
+      <div class="tab-strip" id="tabStrip">
+        <!-- Tabs dynamically injected here -->
+      </div>
+      <button class="new-tab-btn" id="newTabBtn" title="Tab Baru (⌘T / Ctrl+T)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Window Drag Region -->
+    <div class="mac-drag-spacer"></div>
+  </header>
+
+  <!-- macOS Floating Navigation & Controls Toolbar -->
+  <div class="mac-toolbar">
+    <!-- History & Navigation Controls -->
+    <div class="nav-button-group">
+      <button class="mac-btn mac-icon-btn" id="btnBack" title="Kembali (Alt+Left)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <button class="mac-btn mac-icon-btn" id="btnForward" title="Maju (Alt+Right)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+      <button class="mac-btn mac-icon-btn" id="btnReload" title="Muat Ulang (Ctrl+R / ⌘R)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 4v6h-6"></path>
+          <path d="M1 20v-6h6"></path>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- macOS Pill Omnibox (Address & Search Bar) -->
+    <div class="mac-omnibox">
+      <div class="omnibox-security-icon" id="securityIcon">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <span id="incognitoBadge" class="incognito-badge" style="display:none;">🕶️ Penyamaran</span>
+      <input type="text" id="urlInput" class="omnibox-input" placeholder="Cari di Google atau ketik alamat situs..." spellcheck="false" autocomplete="off">
+      <div class="omnibox-actions">
+        <button class="omnibox-action-btn" id="btnBookmark" title="Simpan Bookmark (Bintang)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="starIcon">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- macOS Right Utility Control Pills -->
+    <div class="toolbar-utility-group">
+      <!-- 1. Kitt Shields (Anti-Iklan) Pill -->
+      <button class="utility-pill shield-pill" id="shieldBtn" title="Kitt Shields (Anti-Iklan & Pelacak)">
+        <span class="shield-icon">🛡️</span>
+        <span class="shield-label">Shields</span>
+        <span class="shield-count" id="shieldCountBadge">0</span>
+      </button>
+
+      <!-- 2. Integrated VPN Pill -->
+      <button class="utility-pill vpn-pill" id="vpnBtn" title="Integrated Secure VPN">
+        <span class="vpn-dot" id="vpnStatusDot"></span>
+        <span class="vpn-flag" id="vpnFlag">🇸🇬</span>
+        <span class="vpn-text" id="vpnText">VPN Off</span>
+      </button>
+
+      <!-- 3. Prisma Downloader (IDM / Multi-Thread Speed) Pill -->
+      <button class="utility-pill prisma-pill" id="prismaBtn" title="Prisma Downloader (Multi-Thread 32x & Media Grabber)">
+        <span class="prisma-icon">⚡</span>
+        <span class="prisma-label">Prisma</span>
+        <span class="prisma-badge" id="prismaBadge">0</span>
+      </button>
+
+      <!-- 4. KittDesk Dock Toggle Pill -->
+      <button class="utility-pill kittdesk-pill active-glow" id="kittDeskToggleBtn" title="Buka Panel KittDesk (Screen Mirroring & Remote HP)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+          <line x1="12" y1="18" x2="12" y2="18"></line>
+        </svg>
+        <span class="kittdesk-label">KittDesk</span>
+      </button>
+
+      <!-- 5. Profile Switcher Pill -->
+      <button class="utility-pill profile-pill" id="profilePickerBtn" title="Ganti Profil Pengguna">
+        <img src="assets/nexa_logo.png" class="profile-avatar-img" id="activeProfileAvatar" alt="Profil">
+        <span class="profile-name" id="activeProfileName">Kitt</span>
+      </button>
+
+      <!-- 6. History -->
+      <button class="mac-btn mac-icon-btn" id="btnHistory" title="Riwayat Penjelajahan (Ctrl+H)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+      </button>
+
+      <!-- 7. Quick Settings -->
+      <button class="mac-btn mac-icon-btn" id="btnSettings" title="Pengaturan & Ekstensi">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Chrome-Style Bookmarks Bar -->
+  <div class="mac-bookmarks-bar" id="bookmarksBar">
+    <div class="bookmark-item" data-url="https://www.google.com">
+      <span class="bm-icon">🔍</span>
+      <span class="bm-title">Google</span>
+    </div>
+    <div class="bookmark-item" data-url="https://www.youtube.com">
+      <span class="bm-icon">🎥</span>
+      <span class="bm-title">YouTube (Tanpa Iklan)</span>
+    </div>
+    <div class="bookmark-item" data-url="https://github.com">
+      <span class="bm-icon">🐙</span>
+      <span class="bm-title">GitHub</span>
+    </div>
+    <div class="bookmark-item" data-url="https://parabot.kitt.lt">
+      <span class="bm-icon">🤖</span>
+      <span class="bm-title">KittDesk PARABOT</span>
+    </div>
+    <div class="bookmarks-dynamic" id="dynamicBookmarks">
+      <!-- User saved bookmarks will appear here -->
+    </div>
+  </div>
+
+  <!-- Main View Splitter: Web Browsing Area + KittDesk Integrated Drawer -->
+  <main class="browser-body">
+    <!-- Active Tab Webviews Viewport -->
+    <div class="webviews-container" id="webviewsContainer">
+      <!-- Webviews dynamically injected here -->
+    </div>
+
+    <!-- Integrated KittDesk Slide-Out Drawer (macOS Glass Panel) -->
+    <aside class="kittdesk-drawer open" id="kittDeskDrawer">
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <img src="assets/nexa_logo.png" class="drawer-mini-logo" alt="Logo">
+          <div class="drawer-title-text">
+            <h3>KITTDesk Sidepanel</h3>
+            <span>Mirroring 60 FPS & Remote HP</span>
+          </div>
+        </div>
+        <button class="drawer-close-btn" id="closeDrawerBtn" title="Sembunyikan Panel (Alt+K)">✕</button>
+      </div>
+
+      <!-- KittDesk Interactive Workspace -->
+      <div class="drawer-content">
+        <!-- APK Quick Helper Banner -->
+        <div class="apk-helper-banner" id="apkHelperBanner">
+          <div class="apk-helper-text">
+            <strong>📱 Belum punya aplikasi Android KittDesk?</strong>
+            <span>Pindai QR atau unduh file APK langsung ke HP Anda.</span>
+          </div>
+          <button class="btn-apk-download" id="btnDownloadApkDirect">Unduh KittDesk.apk</button>
+        </div>
+
+        <iframe src="kittdesk-extension/sidepanel.html" class="kittdesk-frame" id="kittDeskFrame"></iframe>
+      </div>
+    </aside>
+  </main>
+
+  <!-- macOS Floating Popovers -->
+
+  <!-- 1. Shields Popover -->
+  <div class="mac-popover" id="shieldPopover" style="display:none;">
+    <div class="popover-header">
+      <div class="popover-title">
+        <span>🛡️ Kitt Shields</span>
+        <span class="popover-badge green">Aktif</span>
+      </div>
+      <label class="mac-switch">
+        <input type="checkbox" id="shieldToggleInput" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="popover-divider"></div>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span class="stat-value" id="statAdsBlocked">0</span>
+        <span class="stat-label">Iklan Dibersihkan</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-value" id="statTrackersBlocked">0</span>
+        <span class="stat-label">Pelacak Dicegat</span>
+      </div>
+    </div>
+    <div class="popover-footer">
+      <span class="popover-info">Melindungi privasi dan mempercepat rendering hingga 3x lipat.</span>
+    </div>
+  </div>
+
+  <!-- 2. VPN Popover -->
+  <div class="mac-popover" id="vpnPopover" style="display:none;">
+    <div class="popover-header">
+      <div class="popover-title">
+        <span>🌐 NEXA Secure VPN</span>
+        <span class="popover-badge" id="vpnPopoverBadge">Terputus</span>
+      </div>
+      <label class="mac-switch">
+        <input type="checkbox" id="vpnToggleInput">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="popover-divider"></div>
+    <div class="vpn-locations-list" id="vpnLocationsList">
+      <div class="vpn-location-item active" data-profile="sg">
+        <span class="loc-flag">🇸🇬</span>
+        <div class="loc-details">
+          <span class="loc-name">Singapura (Ultra Fast)</span>
+          <span class="loc-meta">103.253.144.18 • 18 ms</span>
+        </div>
+        <span class="loc-check">✓</span>
+      </div>
+      <div class="vpn-location-item" data-profile="jp">
+        <span class="loc-flag">🇯🇵</span>
+        <div class="loc-details">
+          <span class="loc-name">Tokyo (Secure Tunnel)</span>
+          <span class="loc-meta">133.242.18.90 • 62 ms</span>
+        </div>
+        <span class="loc-check"></span>
+      </div>
+      <div class="vpn-location-item" data-profile="de">
+        <span class="loc-flag">🇩🇪</span>
+        <div class="loc-details">
+          <span class="loc-name">Frankfurt (Privacy Guard)</span>
+          <span class="loc-meta">159.69.112.44 • 145 ms</span>
+        </div>
+        <span class="loc-check"></span>
+      </div>
+      <div class="vpn-location-item" data-profile="doh">
+        <span class="loc-flag">🛡️</span>
+        <div class="loc-details">
+          <span class="loc-name">Cloudflare Encrypted DoH</span>
+          <span class="loc-meta">1.1.1.1 • DNS Privacy</span>
+        </div>
+        <span class="loc-check"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Prisma Downloader Popover -->
+  <div class="mac-popover prisma-popover" id="prismaPopover" style="display:none;">
+    <div class="popover-header">
+      <div class="popover-title">
+        <span>⚡ Prisma Downloader</span>
+        <span class="popover-badge green" id="prismaSpeedBadge">32x Koneksi</span>
+      </div>
+      <label class="mac-switch" title="Tangkap Unduhan Otomatis (IDM Mode)">
+        <input type="checkbox" id="prismaAutoCaptureToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="popover-divider"></div>
+
+    <!-- Prisma Tab Selector -->
+    <div class="prisma-nav-tabs">
+      <button class="prisma-tab-btn active" id="tabPrismaActive">Antrean</button>
+      <button class="prisma-tab-btn" id="tabPrismaGrabber">Sedot Media</button>
+      <button class="prisma-tab-btn" id="tabPrismaAdd">Tambah Link</button>
+    </div>
+
+    <!-- 1. Active Downloads List -->
+    <div class="prisma-tab-panel" id="panelPrismaActive">
+      <div class="prisma-downloads-container" id="prismaDownloadsList">
+        <div class="prisma-empty-state" id="prismaEmptyState">
+          <span class="empty-icon">📥</span>
+          <p>Belum ada unduhan aktif.</p>
+          <small>Unduhan browser otomatis ditangkap dengan multi-thread 32 koneksi.</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Media Grabber Panel (yt-dlp Engine) -->
+    <div class="prisma-tab-panel" id="panelPrismaGrabber" style="display:none;">
+      <div class="prisma-input-group">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+          <label style="margin:0;">URL Video (YouTube / TikTok / IG)</label>
+          <button id="btnAutoPasteCurrentTab" type="button" style="background:rgba(56, 189, 248, 0.15); border:1px solid rgba(56, 189, 248, 0.35); color:#38BDF8; font-size:11px; font-weight:600; cursor:pointer; padding:2px 8px; border-radius:12px;">
+            📋 Tempel URL Tab Ini
+          </button>
+        </div>
+        <input type="text" id="prismaMediaUrlInput" placeholder="https://youtube.com/watch?v=..." class="prisma-input">
+      </div>
+      <div class="prisma-format-selector">
+        <label><input type="radio" name="mediaFormat" value="bestvideo" checked> Video Terbaik (Up to 4K/8K)</label>
+        <label><input type="radio" name="mediaFormat" value="mp3"> Audio Saja (MP3 320kbps)</label>
+      </div>
+      <button class="btn-prisma-action" id="btnGrabMedia">⚡ Sedot Video / Audio</button>
+    </div>
+
+    <!-- 3. Add Custom URL Panel -->
+    <div class="prisma-tab-panel" id="panelPrismaAdd" style="display:none;">
+      <div class="prisma-input-group">
+        <label>Link Unduhan Langsung (Direct Link)</label>
+        <input type="text" id="prismaDirectUrlInput" placeholder="https://example.com/file.zip" class="prisma-input">
+      </div>
+      <button class="btn-prisma-action" id="btnStartDirectDownload">Mulai Akselerasi Unduhan</button>
+    </div>
+
+    <div class="popover-footer prisma-footer">
+      <button class="btn-open-downloads" id="btnOpenDownloadsFolder">📂 Buka Folder Unduhan</button>
+      <span>Ditenagai <b>PRISMA Kitt Downloader Cepat</b>.</span>
+    </div>
+  </div>
+
+  <!-- 4. Settings & Extensions Popover -->
+  <div class="mac-popover settings-popover" id="settingsPopover" style="display:none;">
+    <div class="popover-header">
+      <div class="popover-title">
+        <span>⚙️ Pengaturan & Ekstensi</span>
+      </div>
+      <button class="popover-close-x" id="closeSettingsBtn">✕</button>
+    </div>
+    <div class="popover-divider"></div>
+
+    <!-- Setting 0: Incognito & History Quick Actions -->
+    <div class="setting-row" style="background: rgba(168, 85, 247, 0.08); padding: 10px; border-radius: var(--mac-radius-md); border: 1px solid rgba(168, 85, 247, 0.25);">
+      <div class="setting-info">
+        <strong style="color: #C084FC;">🕶️ Tab Penyamaran (Incognito)</strong>
+        <small>Browsing privat tanpa riwayat (Ctrl+Shift+N)</small>
+      </div>
+      <button class="btn-setting-action" id="btnOpenIncognitoTab" style="background: #9333EA; border-color: #A855F7; color: white;">Buka</button>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>🕒 Riwayat Penjelajahan (History)</strong>
+        <small>Daftar situs yang telah dikunjungi (Ctrl+H)</small>
+      </div>
+      <button class="btn-setting-action" id="btnOpenHistoryFromSettings">Lihat</button>
+    </div>
+
+    <div class="popover-divider"></div>
+
+    <!-- Setting 1: Search Engine -->
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>Mesin Pencari Default</strong>
+        <small>Digunakan saat mengetik di bilah alamat</small>
+      </div>
+      <select class="setting-select" id="searchEngineSelect">
+        <option value="google">Google</option>
+        <option value="duckduckgo">DuckDuckGo (Privasi)</option>
+        <option value="bing">Bing</option>
+      </select>
+    </div>
+
+    <!-- Setting 2: Shields Level -->
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>Filter Kosmetik Iklan (Cosmetic Hiding)</strong>
+        <small>Menyembunyikan ruang kosong bekas iklan</small>
+      </div>
+      <label class="mac-switch">
+        <input type="checkbox" id="settingCosmeticToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <!-- Setting 3: YouTube Ad Auto-Skip -->
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>Lewati Iklan YouTube Otomatis</strong>
+        <small>Mencegat dan mempercepat video ads</small>
+      </div>
+      <label class="mac-switch">
+        <input type="checkbox" id="settingYtSkipToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <!-- Setting 4: Downloads Folder -->
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>Lokasi Berkas Unduhan</strong>
+        <small>Folder penyimpanan berkas Prisma & browser</small>
+      </div>
+      <button class="btn-setting-action" id="btnSettingOpenDownloads">Buka Folder</button>
+    </div>
+
+    <div class="popover-divider"></div>
+
+    <!-- Setting 5: Extensions Management -->
+    <div class="settings-extensions-section">
+      <div class="setting-info">
+        <strong>Ekstensi Chrome Terpasang</strong>
+      </div>
+      <div class="extension-item">
+        <span class="ext-badge">MV3</span>
+        <div class="ext-meta">
+          <span class="ext-name">KittDesk Sidepanel v1.0.0</span>
+          <span class="ext-status">Aktif Terintegrasi</span>
+        </div>
+      </div>
+      <button class="btn-load-extension" id="btnLoadCustomExt">➕ Muat Ekstensi Unpacked (Folder)</button>
+    </div>
+
+    <div class="popover-divider"></div>
+
+    <!-- Setting 6: Chrome Import -->
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>Impor Data Google Chrome</strong>
+        <small>Ambil profil, avatar & bookmark otomatis</small>
+      </div>
+      <button class="btn-setting-action primary" id="btnOpenProfilePicker">Kelola Profil</button>
+    </div>
+
+    <div class="popover-footer">
+      <span><b>NEXA Kitt Browser</b> v1.0.0 • Chromium 130 Engine</span>
+    </div>
+  </div>
+
+  <!-- 5. Fullscreen Chrome-Style Profile Chooser Modal -->
+  <div class="profile-modal-overlay" id="profileModalOverlay" style="display:none;">
+    <div class="profile-modal-window">
+      <button class="profile-modal-close" id="closeProfileModalBtn">✕</button>
+      
+      <div class="profile-modal-header">
+        <img src="assets/nexa_logo.png" class="profile-modal-logo" alt="Logo">
+        <h2>Siapa yang menggunakan NEXA Kitt Browser?</h2>
+        <p>Dengan profil NEXA, Anda dapat memisahkan semua data akun, sesi login, dan bookmark. Terhubung langsung dengan profil Google Chrome Anda.</p>
+      </div>
+
+      <div class="profile-cards-grid" id="profileCardsGrid">
+        <!-- Profile cards loaded from Chrome dynamically -->
+      </div>
+
+      <div class="profile-modal-footer">
+        <div style="display: flex; gap: 8px;">
+          <button class="btn-guest-mode" id="btnGuestMode">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            Mode Tamu
+          </button>
+          <button class="btn-guest-mode" id="btnIncognitoMode" style="background: rgba(168, 85, 247, 0.15); border-color: rgba(168, 85, 247, 0.4); color: #D8B4FE;">
+            🕶️ Mode Penyamaran (Incognito)
+          </button>
+        </div>
+
+        <div class="profile-startup-toggle">
+          <label>Tampilkan saat memulai</label>
+          <label class="mac-switch">
+            <input type="checkbox" id="profileStartupToggle" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. History Modal Overlay -->
+  <div class="profile-modal-overlay" id="historyModalOverlay" style="display:none;">
+    <div class="profile-modal-window" style="max-width: 680px; width: 92%;">
+      <button class="profile-modal-close" id="closeHistoryModalBtn">✕</button>
+      
+      <div class="profile-modal-header" style="text-align: left; padding-bottom: 12px; margin-bottom: 12px;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.3); display: flex; align-items: center; justify-content: center; font-size: 18px;">
+              🕒
+            </div>
+            <div>
+              <h2 style="font-size: 18px; margin: 0; color: #F8FAFC;">Riwayat Penjelajahan</h2>
+              <p style="margin: 2px 0 0 0; font-size: 12px; color: var(--mac-text-muted);">Situs yang telah Anda kunjungi di NEXA Kitt Browser</p>
+            </div>
+          </div>
+          <button class="btn-clear-history" id="btnClearAllHistory" style="padding: 7px 14px; border-radius: var(--mac-radius-pill); background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #FCA5A5; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s;">
+            🗑️ Hapus Semua Riwayat
+          </button>
+        </div>
+      </div>
+
+      <!-- Search History Bar -->
+      <div style="margin-bottom: 14px; position: relative;">
+        <input type="text" id="historySearchInput" placeholder="Cari dalam riwayat penjelajahan..." style="width: 100%; box-sizing: border-box; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--mac-border); border-radius: 8px; padding: 10px 14px 10px 38px; color: white; font-size: 13px; outline: none;">
+        <span style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--mac-text-muted);">🔍</span>
+      </div>
+
+      <!-- History List Container -->
+      <div class="history-list-container" id="historyListContainer" style="max-height: 420px; overflow-y: auto; padding-right: 4px;">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script src="browser.js"></script>
+</body>
+</html>

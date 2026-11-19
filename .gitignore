@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Binaries & Large files
+bin/*.exe
+*.exe
+
+# Sensitive cookies & secrets
+cookies.txt
+cookies_clean.txt
+*.pem
+*.key
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS Files
+.DS_Store
+Thumbs.db

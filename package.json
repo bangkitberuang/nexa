@@ -1,0 +1,22 @@
+{
+  "name": "nexa-kitt-browser",
+  "version": "1.0.0",
+  "description": "NEXA Kitt Browser - Privacy Chromium Browser with Built-in AdBlock, Integrated VPN & Native KittDesk Dock",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [
+    "browser",
+    "chromium",
+    "adblock",
+    "vpn",
+    "kittdesk",
+    "privacy"
+  ],
+  "author": "NEXA Kitt Team",
+  "license": "MIT",
+  "dependencies": {
+    "@ghostery/adblocker-electron": "^2.20.3"
+  }
+}
