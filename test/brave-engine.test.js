@@ -316,9 +316,41 @@ const wchar_t kRegPathGoogleUpdate[] = L"Software\\\\BraveSoftware\\\\Update";
       <message name="IDS_APP_MENU_PRODUCT_NAME" desc="Menu">Brave</message>
       <message name="IDS_HELPER_NAME" desc="Helper">Brave Helper</message>
       <message name="IDS_SHORT_HELPER_NAME" desc="Short helper">Brave Helper</message>
+      <message name="IDS_WELCOME_TO_CHROME" desc="Welcome">Welcome to Brave; new browser window opened</message>
+      <message name="IDS_FIRST_RUN_DIALOG_WINDOW_TITLE" desc="FirstRun">Welcome to Brave</message>
     </messages>
   </release>
 </grit>
+`,
+    'browser/resources/brave_welcome_page/components/step_header.tsx': `import * as React from 'react'
+import Icon from '@brave/leo/react/icon'
+
+export function StepHeader() {
+  return (
+    <div className='step-header'>
+      <Icon name='social-brave-release-favicon-fullheight-color' />
+    </div>
+  )
+}
+`,
+    'components/resources/brave_welcome_strings.grdp': `<?xml version="1.0" encoding="UTF-8"?>
+<grit-part>
+  <message name="IDS_WELCOME_HEADER" desc="Header">Welcome to Brave</message>
+  <message name="IDS_BRAVE_WELCOME_DESC" desc="Desc">Get Brave protection on every link you click. Just set Brave as default and browse. Privately.</message>
+  <message name="IDS_BRAVE_WELCOME_SET_DEFAULT_BUTTON_LABEL" desc="Btn">Set Brave as default browser</message>
+  <message name="IDS_BRAVE_WELCOME_HELP_IMPROVE_BRAVE_TITLE" desc="Help">Help make Brave better.</message>
+  <message name="IDS_BRAVE_WELCOME_SEND_INSIGHTS_LABEL" desc="Insights">Share insights about Brave's users.</message>
+  <message name="IDS_BRAVE_WELCOME_CHANGE_SETTINGS_NOTE" desc="Settings">Change these choices at any time in Brave at <ph name="LINK_BEFORE1">$1</ph>brave://settings/privacy<ph name="LINK_AFTER2">/$1</ph>.</message>
+  <message name="IDS_BRAVE_WELCOME_SELECT_THEME_NOTE" desc="Theme">You can change this at any time in Brave settings.</message>
+</grit-part>
+`,
+    'components/resources/brave_welcome_page_strings.grdp': `<?xml version="1.0" encoding="UTF-8"?>
+<grit-part>
+  <message name="IDS_WELCOME_PAGE_TITLE" formatter_data="webui=BraveWelcomePage">Welcome to Brave</message>
+  <message name="IDS_WELCOME_PAGE_WELCOME_STEP_TEXT" formatter_data="webui=BraveWelcomePage">Experience the web without being watched. Brave shields you from trackers.</message>
+  <message name="IDS_WELCOME_PAGE_SET_AS_DEFAULT_BUTTON_LABEL" formatter_data="webui=BraveWelcomePage">Set Brave as default</message>
+  <message name="IDS_WELCOME_PAGE_IMPORT_STEP_TEXT2" formatter_data="webui=BraveWelcomePage">You can also do this later in Brave's settings.</message>
+</grit-part>
 `,
     'components/components_brave_strings.grd': `<?xml version="1.0" encoding="UTF-8"?>
 <grit base_dir="." latest_public_release="0" current_release="1" source_lang_id="en">
@@ -472,6 +504,20 @@ test('generated NEXA branding PNGs, SVG, and multi-size ICOs match brave-core ex
 
   const svg = fs.readFileSync(path.join(THEME_ROOT, 'brave', 'product_logo.svg'), 'utf8');
   assert.match(svg, /^<svg\b/);
+
+  const welcomeAssetsDir = path.join(ENGINE_DIR, 'branding', 'welcome', 'components', 'brave_welcome_ui', 'assets');
+  for (const fname of ['brave_logo_3d@2x.webp', 'brave_origin_logo@2x.webp']) {
+    const webpPath = path.join(welcomeAssetsDir, fname);
+    assert.ok(fs.existsSync(webpPath), `Missing welcome WebP logo: ${fname}`);
+    const head = fs.readFileSync(webpPath).subarray(0, 12);
+    assert.equal(head.subarray(0, 4).toString('ascii'), 'RIFF');
+    assert.equal(head.subarray(8, 12).toString('ascii'), 'WEBP');
+  }
+  const webpInfo = execFileSync('python3', [
+    '-c',
+    `from PIL import Image; im = Image.open(r"${path.join(welcomeAssetsDir, 'brave_logo_3d@2x.webp')}"); print(f"{im.width}x{im.height}:{im.mode}")`,
+  ]).toString().trim();
+  assert.equal(webpInfo, '200x239:RGBA');
 });
 
 test('applyRebrand rebrands mock brave-core@v1.100.62 cleanly, preserves XML, and is idempotent', () => {
@@ -510,14 +556,37 @@ test('applyRebrand rebrands mock brave-core@v1.100.62 cleanly, preserves XML, an
     execFileSync('python3', [
       '-c',
       `import xml.etree.ElementTree as ET
-for p in [r"${path.join(tmpDir, 'app/brave_strings.grd')}", r"${path.join(tmpDir, 'components/components_brave_strings.grd')}"]:
+for p in [
+    r"${path.join(tmpDir, 'app/brave_strings.grd')}",
+    r"${path.join(tmpDir, 'components/components_brave_strings.grd')}",
+    r"${path.join(tmpDir, 'components/resources/brave_welcome_strings.grdp')}",
+    r"${path.join(tmpDir, 'components/resources/brave_welcome_page_strings.grdp')}",
+]:
     ET.parse(p)`,
     ]);
 
+    const stepHeader = fs.readFileSync(
+      path.join(tmpDir, 'browser/resources/brave_welcome_page/components/step_header.tsx'),
+      'utf8',
+    );
+    assert.match(stepHeader, /aria-label="NEXA Kitt Browser"/);
+    assert.equal(stepHeader.includes('@brave/leo/react/icon'), false);
+
+    const welcomeStrings = fs.readFileSync(
+      path.join(tmpDir, 'components/resources/brave_welcome_strings.grdp'),
+      'utf8',
+    );
+    assert.match(welcomeStrings, /Welcome to NEXA Kitt Browser/);
+    assert.match(welcomeStrings, /brave:\/\/settings\/privacy/);
+
+    assert.ok(fs.existsSync(path.join(tmpDir, 'components/brave_welcome_ui/assets/brave_logo_3d@2x.webp')));
     assert.ok(fs.existsSync(path.join(tmpDir, 'nexa_dist_extras/initial_preferences')));
     assert.ok(fs.existsSync(path.join(tmpDir, 'nexa_dist_extras/nexa-windows-policies.reg')));
+    assert.ok(fs.existsSync(path.join(tmpDir, 'nexa_dist_extras/Launch-NEXA.bat')));
     assert.ok(fs.existsSync(path.join(tmpDir, 'nexa_dist_extras/Launch-NEXA-with-KittDesk.bat')));
     assert.ok(fs.existsSync(path.join(tmpDir, 'nexa_dist_extras/extensions/kittdesk/manifest.json')));
+    assert.ok(fs.existsSync(path.join(tmpDir, 'nexa_dist_extras/extensions/nexa-vpn/manifest.json')));
+    assert.ok(fs.existsSync(path.join(tmpDir, 'nexa_dist_extras/vpn/vpn-engine.json')));
 
     execFileSync('node', [
       path.join(ENGINE_DIR, 'scripts/apply-rebrand.mjs'),

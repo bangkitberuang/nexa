@@ -11,13 +11,13 @@
     "do_not_create_desktop_shortcut": false,
     "do_not_create_quick_launch_shortcut": false,
     "do_not_create_taskbar_shortcut": false,
-    "skip_first_run_ui": true,
-    "show_welcome_page": false
+    "skip_first_run_ui": false,
+    "show_welcome_page": true
   },
   "browser": {
     "show_home_button": true,
     "check_default_browser": false,
-    "has_seen_welcome_page": true
+    "has_seen_welcome_page": false
   },
   "bookmark_bar": {
     "show_on_all_tabs": true

@@ -97,7 +97,7 @@ export function buildBrandingFiles(brand) {
  */
 function replaceGrdMessages(content, messageTransforms, fileLabel) {
   let out = content;
-  for (const { messageName, transform, verifyFn } of messageTransforms) {
+  for (const { messageName, transform, verifyFn, optional } of messageTransforms) {
     const tagRe = new RegExp(
       `(<message\\b[^>]*\\bname="${messageName}"[^>]*>)([\\s\\S]*?)(<\\/message>)`,
       'g',
@@ -108,6 +108,7 @@ function replaceGrdMessages(content, messageTransforms, fileLabel) {
       return `${openTag}${transform(body)}${closeTag}`;
     });
     if (!found) {
+      if (optional) continue;
       throw new Error(`[${fileLabel}] Missing expected <message name="${messageName}"> element`);
     }
     if (verifyFn && !verifyFn(out)) {
@@ -471,6 +472,121 @@ export function transformFileContent(relPath, content, brand) {
             messageName: 'IDS_SHORT_HELPER_NAME',
             transform: (b) => b.replace(/\bBrave Helper\b/g, `${short} Helper`),
           },
+          {
+            messageName: 'IDS_WELCOME_TO_CHROME',
+            optional: true,
+            transform: (b) => b.replace(/Welcome to Brave\b/g, `Welcome to ${full}`),
+          },
+          {
+            messageName: 'IDS_FIRST_RUN_DIALOG_WINDOW_TITLE',
+            optional: true,
+            transform: (b) => b.replace(/Welcome to Brave\b/g, `Welcome to ${full}`),
+          },
+        ],
+        relPath,
+      );
+    }
+
+    case 'browser/resources/brave_welcome_page/components/step_header.tsx': {
+      const nexaSvg = [
+        '<svg width="32" height="32" viewBox="0 0 512 512" fill="none" role="img" aria-label="NEXA Kitt Browser">',
+        '        <rect x="64" y="64" width="126" height="384" rx="14" fill="#1FA83D" />',
+        '        <polygon points="64,196 190,64 190,224 64,344" fill="#77D11D" />',
+        '        <polygon points="64,394 190,274 190,448 64,448" fill="#169236" />',
+        '        <polygon points="190,64 322,224 322,448 190,284" fill="#18A33C" />',
+        '        <rect x="322" y="64" width="126" height="384" rx="14" fill="#77D11D" />',
+        '        <polygon points="322,212 448,320 322,448" fill="#125D24" />',
+        '      </svg>',
+      ].join('\n');
+      let out = content;
+      if (out.includes("import Icon from '@brave/leo/react/icon'\n\n")) {
+        out = out.replace("import Icon from '@brave/leo/react/icon'\n\n", '');
+      } else if (out.includes("import Icon from '@brave/leo/react/icon'\r\n\r\n")) {
+        out = out.replace("import Icon from '@brave/leo/react/icon'\r\n\r\n", '');
+      } else if (out.includes("import Icon from '@brave/leo/react/icon'\n")) {
+        out = out.replace("import Icon from '@brave/leo/react/icon'\n", '');
+      } else if (out.includes("import Icon from '@brave/leo/react/icon'")) {
+        out = out.replace("import Icon from '@brave/leo/react/icon'", '');
+      }
+      return replaceIdempotent(
+        out,
+        [
+          {
+            name: 'welcome step header icon',
+            from: "<Icon name='social-brave-release-favicon-fullheight-color' />",
+            to: nexaSvg,
+          },
+        ],
+        relPath,
+      );
+    }
+
+    case 'components/resources/brave_welcome_strings.grdp': {
+      const full = brand.product.fullName;
+      const short = brand.product.shortName;
+      return replaceGrdMessages(
+        content,
+        [
+          {
+            messageName: 'IDS_WELCOME_HEADER',
+            transform: (b) => b.replace(/Welcome to Brave\b/g, `Welcome to ${full}`),
+            verifyFn: (txt) => txt.includes(`Welcome to ${full}`),
+          },
+          {
+            messageName: 'IDS_BRAVE_WELCOME_DESC',
+            transform: (b) =>
+              b.replace(/Get Brave protection/g, `Get ${short} protection`).replace(/set Brave as default/g, `set ${short} as default`),
+            verifyFn: (txt) => txt.includes(`Get ${short} protection`),
+          },
+          {
+            messageName: 'IDS_BRAVE_WELCOME_SET_DEFAULT_BUTTON_LABEL',
+            transform: (b) => b.replace(/Set Brave as default browser/g, `Set ${full} as default browser`),
+          },
+          {
+            messageName: 'IDS_BRAVE_WELCOME_HELP_IMPROVE_BRAVE_TITLE',
+            transform: (b) => b.replace(/Help make Brave better\./g, `Help make ${short} better.`),
+          },
+          {
+            messageName: 'IDS_BRAVE_WELCOME_SEND_INSIGHTS_LABEL',
+            transform: (b) => b.replace(/Brave's users/g, `${short}'s users`),
+          },
+          {
+            messageName: 'IDS_BRAVE_WELCOME_CHANGE_SETTINGS_NOTE',
+            transform: (b) => b.replace(/in Brave at/g, `in ${short} at`),
+          },
+          {
+            messageName: 'IDS_BRAVE_WELCOME_SELECT_THEME_NOTE',
+            transform: (b) => b.replace(/in Brave settings\./g, `in ${short} settings.`),
+          },
+        ],
+        relPath,
+      );
+    }
+
+    case 'components/resources/brave_welcome_page_strings.grdp': {
+      const full = brand.product.fullName;
+      const short = brand.product.shortName;
+      return replaceGrdMessages(
+        content,
+        [
+          {
+            messageName: 'IDS_WELCOME_PAGE_TITLE',
+            transform: (b) => b.replace(/Welcome to Brave\b/g, `Welcome to ${full}`),
+            verifyFn: (txt) => txt.includes(`Welcome to ${full}`),
+          },
+          {
+            messageName: 'IDS_WELCOME_PAGE_WELCOME_STEP_TEXT',
+            transform: (b) => b.replace(/Brave shields you/g, `${short} shields you`),
+            verifyFn: (txt) => txt.includes(`${short} shields you`),
+          },
+          {
+            messageName: 'IDS_WELCOME_PAGE_SET_AS_DEFAULT_BUTTON_LABEL',
+            transform: (b) => b.replace(/Set Brave as default/g, `Set ${short} as default`),
+          },
+          {
+            messageName: 'IDS_WELCOME_PAGE_IMPORT_STEP_TEXT2',
+            transform: (b) => b.replace(/in Brave's settings\./g, `in ${short}'s settings.`),
+          },
         ],
         relPath,
       );
@@ -542,6 +658,9 @@ const TARGET_TEXT_FILES = [
   'chromium_src/chrome/common/chrome_paths_linux.cc',
   'app/brave_strings.grd',
   'components/components_brave_strings.grd',
+  'browser/resources/brave_welcome_page/components/step_header.tsx',
+  'components/resources/brave_welcome_strings.grdp',
+  'components/resources/brave_welcome_page_strings.grdp',
 ];
 
 function walkFiles(dir) {
@@ -569,6 +688,41 @@ function writeIfChanged(destPath, data, dryRun) {
     fs.writeFileSync(destPath, buf);
   }
   return true;
+}
+
+function buildUnifiedLauncherBatch(brand) {
+  const exe = brand.binary.windowsExe;
+  return [
+    '@echo off',
+    'setlocal',
+    'set "ROOT=%~dp0"',
+    `set "EXE=%ROOT%${exe}"`,
+    'if not exist "%EXE%" (',
+    `  echo [ERROR] ${exe} not found beside this launcher.`,
+    '  exit /b 1',
+    ')',
+    'if exist "%ROOT%vpn\\sing-box.exe" if exist "%ROOT%vpn\\config.json" (',
+    '  powershell -NoProfile -Command "try { $c = New-Object Net.Sockets.TcpClient(\'127.0.0.1\', 10808); $c.Close(); exit 0 } catch { exit 1 }" >nul 2>&1',
+    '  if errorlevel 1 (',
+    '    start "NEXA sing-box VPN" /min "%ROOT%vpn\\sing-box.exe" run -c "%ROOT%vpn\\config.json"',
+    '  )',
+    ')',
+    'set "EXTS="',
+    'if exist "%ROOT%extensions\\kittdesk\\manifest.json" set "EXTS=%ROOT%extensions\\kittdesk"',
+    'if exist "%ROOT%extensions\\nexa-vpn\\manifest.json" (',
+    '  if defined EXTS (',
+    '    set "EXTS=%EXTS%,%ROOT%extensions\\nexa-vpn"',
+    '  ) else (',
+    '    set "EXTS=%ROOT%extensions\\nexa-vpn"',
+    '  )',
+    ')',
+    'if defined EXTS (',
+    '  start "" "%EXE%" --load-extension="%EXTS%" %*',
+    ') else (',
+    '  start "" "%EXE%" %*',
+    ')',
+    '',
+  ].join('\r\n');
 }
 
 function buildLauncherBatch(brand) {
@@ -669,6 +823,18 @@ export function applyRebrand({
         changedFiles.push(`app/theme/${rel.replace(/\\/g, '/')}`);
       }
     }
+
+    if (brand.features.rebrandWelcomePage !== false) {
+      const welcomeSrcDir = path.join(engineDir, 'branding', 'welcome');
+      for (const srcFile of walkFiles(welcomeSrcDir)) {
+        const rel = path.relative(welcomeSrcDir, srcFile);
+        const destFile = path.join(braveCoreDir, rel);
+        const raw = fs.readFileSync(srcFile);
+        if (writeIfChanged(destFile, raw, dryRun)) {
+          changedFiles.push(rel.replace(/\\/g, '/'));
+        }
+      }
+    }
   }
 
   // 4. Optional numbered feature patches
@@ -676,11 +842,14 @@ export function applyRebrand({
     ? []
     : applyExtraPatches(braveCoreDir, path.join(engineDir, 'patches'), dryRun);
 
-  // 5. Stage NEXA runtime policies & KittDesk extension extras
+  // 5. Stage NEXA runtime policies, VPN engine config, & extensions
   const extrasRoot = path.join(braveCoreDir, 'nexa_dist_extras');
   const policyFiles = [
     [path.join(engineDir, 'policies', 'initial_preferences'), path.join(extrasRoot, 'initial_preferences')],
     [path.join(engineDir, 'policies', 'nexa-windows-policies.reg'), path.join(extrasRoot, 'nexa-windows-policies.reg')],
+    [path.join(engineDir, 'vpn', 'vpn-engine.json'), path.join(extrasRoot, 'vpn', 'vpn-engine.json')],
+    [path.join(engineDir, 'vpn', 'wireguard-to-singbox.mjs'), path.join(extrasRoot, 'vpn', 'wireguard-to-singbox.mjs')],
+    [path.join(engineDir, 'vpn', 'THIRD_PARTY_NOTICES.md'), path.join(extrasRoot, 'vpn', 'THIRD_PARTY_NOTICES.md')],
   ];
   for (const [src, dest] of policyFiles) {
     if (fs.existsSync(src)) {
@@ -695,12 +864,29 @@ export function applyRebrand({
     changedFiles.push('nexa_dist_extras/Launch-NEXA-with-KittDesk.bat');
   }
 
+  const unifiedLauncherPath = path.join(extrasRoot, 'Launch-NEXA.bat');
+  if (writeIfChanged(unifiedLauncherPath, buildUnifiedLauncherBatch(brand), dryRun)) {
+    changedFiles.push('nexa_dist_extras/Launch-NEXA.bat');
+  }
+
   if (brand.features.bundleKittDeskExtension) {
     const kittSrc = path.join(repoRoot, 'kittdesk-extension');
     const kittDest = path.join(extrasRoot, 'extensions', 'kittdesk');
     for (const srcFile of walkFiles(kittSrc)) {
       const rel = path.relative(kittSrc, srcFile);
       const destFile = path.join(kittDest, rel);
+      if (writeIfChanged(destFile, fs.readFileSync(srcFile), dryRun)) {
+        changedFiles.push(path.relative(braveCoreDir, destFile).replace(/\\/g, '/'));
+      }
+    }
+  }
+
+  if (brand.features.bundleNexaVpnExtension) {
+    const vpnSrc = path.join(repoRoot, 'nexa-vpn-extension');
+    const vpnDest = path.join(extrasRoot, 'extensions', 'nexa-vpn');
+    for (const srcFile of walkFiles(vpnSrc)) {
+      const rel = path.relative(vpnSrc, srcFile);
+      const destFile = path.join(vpnDest, rel);
       if (writeIfChanged(destFile, fs.readFileSync(srcFile), dryRun)) {
         changedFiles.push(path.relative(braveCoreDir, destFile).replace(/\\/g, '/'));
       }
@@ -762,6 +948,7 @@ export function verifyRebrand({
     ['BUILD.gn', ['"$root_out_dir/brave.exe"', 'presigned_binaries/brave.exe']],
     ['chromium_src/chrome/install_static/chromium_install_modes.h', ['L"BraveSoftware"', 'L"Brave-Browser"', '{AFE6A462-C574-4B8A-AF43-4CC60DF4563B}']],
     ['chromium_src/chrome/installer/mini_installer/chrome_appid.cc', ['{AFE6A462-C574-4B8A-AF43-4CC60DF4563B}']],
+    ['browser/resources/brave_welcome_page/components/step_header.tsx', ['social-brave-release-favicon-fullheight-color', "@brave/leo/react/icon"]],
   ];
   for (const [relPath, forbidden] of identityFilesMustNotContain) {
     const absPath = path.join(braveCoreDir, relPath);
@@ -784,6 +971,25 @@ export function verifyRebrand({
         errors.push(`Missing theme asset in target: app/theme/${rel}`);
       }
     }
+
+    if (brand.features.rebrandWelcomePage !== false) {
+      const welcomeSrcDir = path.join(engineDir, 'branding', 'welcome');
+      for (const srcFile of walkFiles(welcomeSrcDir)) {
+        const rel = path.relative(welcomeSrcDir, srcFile);
+        const destFile = path.join(braveCoreDir, rel);
+        if (!fs.existsSync(destFile)) {
+          errors.push(`Missing welcome asset in target: ${rel}`);
+        }
+      }
+    }
+  }
+
+  const extrasRoot = path.join(braveCoreDir, 'nexa_dist_extras');
+  if (!fs.existsSync(path.join(extrasRoot, 'Launch-NEXA.bat'))) {
+    errors.push('Missing staged nexa_dist_extras/Launch-NEXA.bat');
+  }
+  if (brand.features.bundleNexaVpnExtension && !fs.existsSync(path.join(extrasRoot, 'extensions', 'nexa-vpn', 'manifest.json'))) {
+    errors.push('Missing staged nexa_dist_extras/extensions/nexa-vpn/manifest.json');
   }
 
   return { ok: errors.length === 0, errors };

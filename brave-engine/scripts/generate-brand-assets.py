@@ -13,12 +13,16 @@ import argparse
 from pathlib import Path
 from typing import Iterable, Tuple
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SOURCE = REPO_ROOT / "assets" / "nexa_logo.png"
 DEFAULT_OUT_DIR = REPO_ROOT / "brave-engine" / "branding" / "theme" / "app" / "theme"
+DEFAULT_WELCOME_DIR = (
+    REPO_ROOT / "brave-engine" / "branding" / "welcome" / "components" / "brave_welcome_ui" / "assets"
+)
+DEFAULT_VPN_ICONS_DIR = REPO_ROOT / "nexa-vpn-extension" / "icons"
 DEFAULT_FONT_PATH = Path("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf")
 
 ICO_SIZES = [(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)]
@@ -170,6 +174,77 @@ def save_png(im: Image.Image, dest: Path) -> None:
     im.save(dest, format="PNG")
 
 
+def save_webp(im: Image.Image, dest: Path) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    im.save(dest, format="WEBP", lossless=True, quality=100)
+
+
+def render_welcome_hero_logo(logo_square: Image.Image, width: int = 200, height: int = 239) -> Image.Image:
+    """Render the 200x239 RGBA hero logo WebP used on Brave's Welcome UI."""
+    canvas = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+
+    # Grounding elliptical shadow below the floating mark
+    shadow = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    sdraw = ImageDraw.Draw(shadow)
+    sdraw.ellipse((36, 200, width - 36, 222), fill=(2, 6, 12, 115))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(radius=8))
+    canvas.alpha_composite(shadow)
+
+    # Subtle lifted drop-shadow behind the N monogram
+    mark_size = 164
+    mark = logo_square.resize((mark_size, mark_size), Image.Resampling.LANCZOS)
+    mx = (width - mark_size) // 2
+    my = 18
+
+    mark_alpha = mark.split()[3]
+    mark_shadow_layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    tinted_shadow = Image.new("RGBA", (mark_size, mark_size), (2, 6, 12, 90))
+    tinted_shadow.putalpha(mark_alpha.point(lambda p: round(p * 0.4)))
+    mark_shadow_layer.paste(tinted_shadow, (mx, my + 7), tinted_shadow)
+    mark_shadow_layer = mark_shadow_layer.filter(ImageFilter.GaussianBlur(radius=5))
+    canvas.alpha_composite(mark_shadow_layer)
+
+    canvas.alpha_composite(mark, (mx, my))
+    return canvas
+
+
+def render_vpn_shield_icon(logo_square: Image.Image, size: int) -> Image.Image:
+    """Render NEXA Shield VPN extension icon on a crisp dark-emerald shield."""
+    scale = 4 if size <= 64 else 2
+    hi = size * scale
+    canvas = Image.new("RGBA", (hi, hi), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(canvas)
+
+    # Shield polygon coordinates normalized to hi-res canvas
+    pad = round(hi * 0.06)
+    cx = hi / 2.0
+    top_y = pad + round(hi * 0.03)
+    shoulder_y = round(hi * 0.17)
+    mid_y = round(hi * 0.54)
+    tip_y = hi - pad
+
+    shield_pts = [
+        (cx, top_y),
+        (hi - pad, shoulder_y),
+        (hi - pad * 1.15, mid_y),
+        (cx + round(hi * 0.20), round(hi * 0.80)),
+        (cx, tip_y),
+        (cx - round(hi * 0.20), round(hi * 0.80)),
+        (pad * 1.15, mid_y),
+        (pad, shoulder_y),
+    ]
+    draw.polygon(shield_pts, fill=(7, 36, 25, 255))
+    draw.line(shield_pts + [shield_pts[0]], fill=(16, 185, 129, 255), width=max(2, round(hi * 0.065)), joint="curve")
+
+    inner_size = max(8, round(hi * 0.50))
+    inner = logo_square.resize((inner_size, inner_size), Image.Resampling.LANCZOS)
+    ix = round((hi - inner_size) / 2)
+    iy = round(hi * 0.23)
+    canvas.alpha_composite(inner, (ix, iy))
+
+    return canvas.resize((size, size), Image.Resampling.LANCZOS)
+
+
 def save_ico(master_256: Image.Image, dest: Path, sizes: Iterable[Tuple[int, int]] = ICO_SIZES) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     size_list = list(sizes)
@@ -291,9 +366,38 @@ def generate_assets(source_path: Path, out_dir: Path, font_path: Path) -> list[P
     return written
 
 
-def render_preview_sheet(out_dir: Path, preview_path: Path, font_path: Path) -> None:
+def generate_welcome_and_vpn_assets(
+    source_path: Path,
+    welcome_dir: Path = DEFAULT_WELCOME_DIR,
+    vpn_icons_dir: Path = DEFAULT_VPN_ICONS_DIR,
+) -> list[Path]:
+    """Generate Welcome Page WebP hero logos and NEXA VPN extension PNG icons."""
+    logo_square = crop_square_logo(source_path)
+    written: list[Path] = []
+
+    welcome_hero = render_welcome_hero_logo(logo_square, 200, 239)
+    for fname in ("brave_logo_3d@2x.webp", "brave_origin_logo@2x.webp"):
+        p = welcome_dir / fname
+        save_webp(welcome_hero, p)
+        written.append(p)
+
+    for sz in (16, 32, 48, 128):
+        p = vpn_icons_dir / f"icon{sz}.png"
+        save_png(render_vpn_shield_icon(logo_square, sz), p)
+        written.append(p)
+
+    return written
+
+
+def render_preview_sheet(
+    out_dir: Path,
+    preview_path: Path,
+    font_path: Path,
+    welcome_dir: Path = DEFAULT_WELCOME_DIR,
+    vpn_icons_dir: Path = DEFAULT_VPN_ICONS_DIR,
+) -> None:
     """Create a visual verification contact sheet for generated icons & wordmarks."""
-    w, h = 1120, 740
+    w, h = 1120, 860
     sheet = Image.new("RGBA", (w, h), (11, 17, 29, 255))
     draw = ImageDraw.Draw(sheet)
 
@@ -301,8 +405,8 @@ def render_preview_sheet(out_dir: Path, preview_path: Path, font_path: Path) -> 
     sub_font = load_font(font_path, 14)
     label_font = load_font(font_path, 13)
 
-    draw.text((36, 28), "NEXA Kitt Browser — Brave-Core Branding Asset Kit (v1.0.2)", font=title_font, fill=(241, 245, 249, 255))
-    draw.text((36, 62), "Generated directly from assets/nexa_logo.png to match brave-core@v1.100.62 exact PNG/ICO dimensions", font=sub_font, fill=(148, 163, 184, 255))
+    draw.text((36, 28), "NEXA Kitt Browser - Brave-Core Branding & VPN Asset Kit (v1.0.3)", font=title_font, fill=(241, 245, 249, 255))
+    draw.text((36, 62), "Generated from assets/nexa_logo.png for brave-core@v1.100.62 (Desktop, Welcome Page WebP, and VPN Extension)", font=sub_font, fill=(148, 163, 184, 255))
 
     # Left dark panel: main & channel logos
     draw.rounded_rectangle((36, 102, 560, 404), radius=14, fill=(15, 23, 42, 255), outline=(30, 41, 59, 255), width=2)
@@ -318,21 +422,21 @@ def render_preview_sheet(out_dir: Path, preview_path: Path, font_path: Path) -> 
         im = Image.open(path).convert("RGBA").resize((92, 92), Image.Resampling.LANCZOS)
         x = 58 + idx * 122
         y = 156
-        sheet.paste(im, (x, y), im)
+        sheet.alpha_composite(im, (x, y))
         draw.text((x + 8, y + 100), lbl, font=label_font, fill=(226, 232, 240, 255))
 
     # Nightly + Monochrome + Tile preview inside left card
     nightly = Image.open(out_dir / "brave" / "product_logo_128_nightly.png").convert("RGBA").resize((76, 76), Image.Resampling.LANCZOS)
-    sheet.paste(nightly, (64, 294), nightly)
+    sheet.alpha_composite(nightly, (64, 294))
     draw.text((76, 376), "Nightly", font=label_font, fill=(226, 232, 240, 255))
 
     mono = Image.open(out_dir / "brave" / "product_logo_22_mono.png").convert("RGBA").resize((44, 44), Image.Resampling.NEAREST)
-    sheet.paste(mono, (206, 308), mono)
+    sheet.alpha_composite(mono, (206, 308))
     draw.text((190, 376), "Mono 22px", font=label_font, fill=(226, 232, 240, 255))
 
     tile = Image.open(out_dir / "brave" / "win" / "tiles" / "SmallLogo.png").convert("RGBA").resize((76, 76), Image.Resampling.LANCZOS)
     draw.rounded_rectangle((318, 290, 404, 374), radius=8, fill=(30, 41, 59, 255))
-    sheet.paste(tile, (323, 294), tile)
+    sheet.alpha_composite(tile, (323, 294))
     draw.text((318, 376), "Win Tile 176", font=label_font, fill=(226, 232, 240, 255))
 
     ico_preview = Image.open(out_dir / "brave" / "win" / "brave.ico")
@@ -343,40 +447,57 @@ def render_preview_sheet(out_dir: Path, preview_path: Path, font_path: Path) -> 
     draw.rounded_rectangle((584, 102, 1084, 324), radius=14, fill=(248, 250, 252, 255), outline=(226, 232, 240, 255), width=2)
     draw.text((604, 118), "Light Surface Wordmarks (200% & 100% DPI)", font=sub_font, fill=(51, 65, 85, 255))
     wm_light_48 = Image.open(out_dir / "default_200_percent" / "brave" / "product_logo_name_48.png").convert("RGBA")
-    sheet.paste(wm_light_48, (608, 162), wm_light_48)
+    sheet.alpha_composite(wm_light_48, (608, 162))
     wm_light_22 = Image.open(out_dir / "default_200_percent" / "brave" / "product_logo_name_22.png").convert("RGBA")
-    sheet.paste(wm_light_22, (928, 188), wm_light_22)
+    sheet.alpha_composite(wm_light_22, (928, 188))
     wm_light_100 = Image.open(out_dir / "default_100_percent" / "brave" / "product_logo_name_48.png").convert("RGBA")
-    sheet.paste(wm_light_100, (608, 268), wm_light_100)
+    sheet.alpha_composite(wm_light_100, (608, 268))
 
     # Right bottom dark card: white-ink wordmarks
     draw.rounded_rectangle((584, 344, 1084, 574), radius=14, fill=(15, 23, 42, 255), outline=(34, 197, 94, 120), width=2)
     draw.text((604, 360), "Dark Surface Wordmarks (About / Toolbar White)", font=sub_font, fill=(203, 213, 225, 255))
     wm_white = Image.open(out_dir / "default_200_percent" / "brave" / "product_logo_white.png").convert("RGBA")
-    sheet.paste(wm_white, (608, 404), wm_white)
+    sheet.alpha_composite(wm_white, (608, 404))
     wm_white_22 = Image.open(out_dir / "default_200_percent" / "brave" / "product_logo_name_22_white.png").convert("RGBA")
-    sheet.paste(wm_white_22, (608, 520), wm_white_22)
+    sheet.alpha_composite(wm_white_22, (608, 520))
 
     # Left bottom card: Large 600px Windows Tile + SVG notice
     draw.rounded_rectangle((36, 424, 560, 670), radius=14, fill=(15, 23, 42, 255), outline=(30, 41, 59, 255), width=2)
     draw.text((54, 440), "Windows Start Tile (600x600) & Small DPI (16px/32px)", font=sub_font, fill=(203, 213, 225, 255))
     big_tile = Image.open(out_dir / "brave" / "win" / "tiles" / "Logo.png").convert("RGBA").resize((172, 172), Image.Resampling.LANCZOS)
     draw.rounded_rectangle((58, 476, 230, 648), radius=12, fill=(22, 32, 52, 255))
-    sheet.paste(big_tile, (58, 476), big_tile)
+    sheet.alpha_composite(big_tile, (58, 476))
 
     p16 = Image.open(out_dir / "default_100_percent" / "brave" / "product_logo_16.png").convert("RGBA")
     p32 = Image.open(out_dir / "default_100_percent" / "brave" / "product_logo_32.png").convert("RGBA")
     p48 = Image.open(out_dir / "brave" / "product_logo_48.png").convert("RGBA")
     p64 = Image.open(out_dir / "brave" / "product_logo_64.png").convert("RGBA")
-    sheet.paste(p16, (268, 528), p16)
-    sheet.paste(p32, (304, 520), p32)
-    sheet.paste(p48, (356, 512), p48)
-    sheet.paste(p64, (424, 504), p64)
+    sheet.alpha_composite(p16, (268, 528))
+    sheet.alpha_composite(p32, (304, 520))
+    sheet.alpha_composite(p48, (356, 512))
+    sheet.alpha_composite(p64, (424, 504))
     draw.text((268, 584), "Native 16 / 32 / 48 / 64 px", font=label_font, fill=(148, 163, 184, 255))
 
+    # Right bottom card: Welcome Page WebP & VPN Extension icons
+    draw.rounded_rectangle((584, 594, 1084, 796), radius=14, fill=(15, 23, 42, 255), outline=(30, 41, 59, 255), width=2)
+    draw.text((604, 610), "Welcome Page Hero WebP (200x239) & NEXA VPN Shield Icons", font=sub_font, fill=(203, 213, 225, 255))
+    welcome_webp = Image.open(welcome_dir / "brave_logo_3d@2x.webp").convert("RGBA").resize((120, 143), Image.Resampling.LANCZOS)
+    draw.rounded_rectangle((610, 642, 746, 784), radius=10, fill=(22, 32, 52, 255))
+    sheet.alpha_composite(welcome_webp, (618, 644))
+    draw.text((762, 658), "brave_logo_3d@2x.webp", font=label_font, fill=(226, 232, 240, 255))
+    draw.text((762, 678), "200x239 RGBA WebP", font=label_font, fill=(148, 163, 184, 255))
+
+    vpn_128 = Image.open(vpn_icons_dir / "icon128.png").convert("RGBA").resize((72, 72), Image.Resampling.LANCZOS)
+    vpn_32 = Image.open(vpn_icons_dir / "icon32.png").convert("RGBA")
+    vpn_16 = Image.open(vpn_icons_dir / "icon16.png").convert("RGBA")
+    sheet.alpha_composite(vpn_128, (762, 706))
+    sheet.alpha_composite(vpn_32, (848, 726))
+    sheet.alpha_composite(vpn_16, (894, 734))
+    draw.text((926, 732), "VPN 128/32/16px", font=label_font, fill=(74, 222, 128, 255))
+
     # Footer bar
-    draw.line((36, 692, 1084, 692), fill=(30, 41, 59, 255), width=1)
-    draw.text((36, 706), "[BANGKIT] Beruang Ecosystem  |  NEXA Kitt Browser Engine Kit", font=label_font, fill=(148, 163, 184, 255))
+    draw.line((36, 814, 1084, 814), fill=(30, 41, 59, 255), width=1)
+    draw.text((36, 828), "[BANGKIT] Beruang Ecosystem  |  NEXA Kitt Browser Windows Engine & VPN Kit", font=label_font, fill=(148, 163, 184, 255))
 
     preview_path.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(preview_path, format="PNG")
@@ -386,6 +507,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate NEXA branding assets for brave-core.")
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE, help="Path to source PNG logo")
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR, help="Output app/theme directory")
+    parser.add_argument("--welcome-dir", type=Path, default=DEFAULT_WELCOME_DIR, help="Output brave_welcome_ui/assets directory")
+    parser.add_argument("--vpn-icons-dir", type=Path, default=DEFAULT_VPN_ICONS_DIR, help="Output nexa-vpn-extension/icons directory")
     parser.add_argument("--font", type=Path, default=DEFAULT_FONT_PATH, help="Bold TTF font for wordmarks")
     parser.add_argument("--preview", type=Path, default=None, help="Optional path to save visual contact sheet PNG")
     args = parser.parse_args()
@@ -394,10 +517,14 @@ def main() -> None:
         raise SystemExit(f"Source logo not found: {args.source}")
 
     written = generate_assets(args.source, args.out_dir, args.font)
-    print(f"Generated {len(written)} branding assets under {args.out_dir}")
+    written_extra = generate_welcome_and_vpn_assets(args.source, args.welcome_dir, args.vpn_icons_dir)
+    print(
+        f"Generated {len(written)} theme assets under {args.out_dir} "
+        f"and {len(written_extra)} welcome/VPN assets"
+    )
 
     if args.preview:
-        render_preview_sheet(args.out_dir, args.preview, args.font)
+        render_preview_sheet(args.out_dir, args.preview, args.font, args.welcome_dir, args.vpn_icons_dir)
         print(f"Saved branding preview contact sheet to {args.preview}")
 
 

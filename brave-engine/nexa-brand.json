@@ -4,7 +4,7 @@
     "tag": "v1.100.62",
     "chromiumVersion": "158.0.8127.108"
   },
-  "nexaVersion": "1.0.2",
+  "nexaVersion": "1.0.3",
   "company": {
     "fullName": "Bangkit Beruang Ecosystem",
     "shortName": "BangkitBeruang",
@@ -80,6 +80,8 @@
     "disableBraveAiChat": true,
     "disableUpstreamUpdater": true,
     "keepBraveShields": true,
-    "bundleKittDeskExtension": true
+    "bundleKittDeskExtension": true,
+    "bundleNexaVpnExtension": true,
+    "rebrandWelcomePage": true
   }
 }

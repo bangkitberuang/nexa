@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXA Shield VPN (sing-box)</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <img src="icons/icon32.png" alt="NEXA Shield VPN logo" width="24" height="24" class="brand-icon">
+        <div>
+          <h1 class="brand-title">NEXA Shield VPN</h1>
+          <p class="brand-subtitle">Open-source tunnel via sing-box v1.14.8</p>
+        </div>
+      </div>
+      <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="Ganti tema terang atau gelap" title="Ganti tema">
+        <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <nav class="tab-bar" role="tablist" aria-label="Panel VPN">
+      <button type="button" id="tabTunnelBtn" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panelTunnel">
+        Tunnel
+      </button>
+      <button type="button" id="tabWireGuardBtn" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelWireGuard">
+        WireGuard
+      </button>
+    </nav>
+
+    <main class="content">
+      <section id="panelTunnel" class="panel" role="tabpanel" aria-labelledby="tabTunnelBtn">
+        <div id="statusCard" class="status-card" data-state="disconnected">
+          <div class="status-row">
+            <span class="status-pill" id="statusLabel">Terputus</span>
+            <span class="endpoint-chip" id="endpointSummary">Langsung (Tanpa Proxy)</span>
+          </div>
+          <p class="status-detail" id="statusDetail">Aktifkan setelah sing-box.exe berjalan di port lokal 10808 atau pilih mode Proxy Custom.</p>
+        </div>
+
+        <div id="feedbackBox" class="feedback" role="status" aria-live="polite" hidden></div>
+
+        <button type="button" id="toggleVpnBtn" class="primary-btn">
+          Aktifkan VPN
+        </button>
+
+        <div class="field-group">
+          <label for="modeSelect" class="field-label">Mode Routing</label>
+          <select id="modeSelect" class="input-control">
+            <option value="singbox">sing-box Lokal (127.0.0.1:10808)</option>
+            <option value="custom">Proxy Custom (SOCKS5 / HTTP)</option>
+            <option value="pac">PAC Script</option>
+          </select>
+        </div>
+
+        <div id="customProxyFields" class="grid-fields" hidden>
+          <div class="field-group">
+            <label for="schemeSelect" class="field-label">Protokol</label>
+            <select id="schemeSelect" class="input-control">
+              <option value="socks5">SOCKS5</option>
+              <option value="http">HTTP</option>
+              <option value="https">HTTPS</option>
+            </select>
+          </div>
+          <div class="field-group host-col">
+            <label for="hostInput" class="field-label">Host</label>
+            <input type="text" id="hostInput" class="input-control" placeholder="127.0.0.1" value="127.0.0.1">
+          </div>
+          <div class="field-group port-col">
+            <label for="portInput" class="field-label">Port</label>
+            <input type="number" id="portInput" class="input-control" min="1" max="65535" placeholder="10808" value="10808">
+          </div>
+        </div>
+
+        <div id="singboxPortField" class="field-group">
+          <label for="singboxPortInput" class="field-label">Port Lokal sing-box</label>
+          <input type="number" id="singboxPortInput" class="input-control" min="1" max="65535" value="10808">
+        </div>
+
+        <div id="pacFields" class="field-group" hidden>
+          <label for="pacInput" class="field-label">Isi Script PAC</label>
+          <textarea id="pacInput" class="input-control code-area" rows="4" placeholder="function FindProxyForURL(url, host) { return 'SOCKS5 127.0.0.1:10808'; }"></textarea>
+        </div>
+
+        <div class="toggles-box">
+          <label for="webrtcToggle" class="check-row">
+            <input type="checkbox" id="webrtcToggle" checked>
+            <span>Blokir kebocoran IP WebRTC</span>
+          </label>
+          <label for="bypassLanToggle" class="check-row">
+            <input type="checkbox" id="bypassLanToggle" checked>
+            <span>Bypass LAN lokal (agar KittDesk WiFi tetap jalan)</span>
+          </label>
+        </div>
+
+        <div class="actions-row">
+          <a href="https://ipleak.net" target="_blank" rel="noopener noreferrer" id="leakTestLink" class="secondary-btn">
+            Uji IP &amp; Kebocoran DNS
+          </a>
+        </div>
+      </section>
+
+      <section id="panelWireGuard" class="panel" role="tabpanel" aria-labelledby="tabWireGuardBtn" hidden>
+        <p class="helper-note">
+          Impor file <code>.conf</code> WireGuard dari server Anda untuk menghasilkan <code>config.json</code> siap pakai bagi <code>vpn\sing-box.exe</code> (mode userspace tanpa Admin UAC).
+        </p>
+
+        <div class="wg-upload-row">
+          <label for="wgFileInput" class="secondary-btn file-btn">
+            Pilih File .conf
+          </label>
+          <input type="file" id="wgFileInput" accept=".conf,.txt" class="sr-only">
+          <span id="wgFileName" class="file-name">Belum ada file dipilih</span>
+        </div>
+
+        <div class="field-group">
+          <label for="wgConfInput" class="field-label">Konfigurasi WireGuard (.conf)</label>
+          <textarea id="wgConfInput" class="input-control code-area" rows="5" placeholder="[Interface]
+PrivateKey = ...
+Address = 10.66.66.2/32
+
+[Peer]
+PublicKey = ...
+Endpoint = 203.0.113.10:51820"></textarea>
+        </div>
+
+        <div class="grid-fields two-col">
+          <div class="field-group">
+            <label for="wgDohSelect" class="field-label">DNS terenkripsi (DoH)</label>
+            <select id="wgDohSelect" class="input-control">
+              <option value="cloudflare">Cloudflare (1.1.1.1)</option>
+              <option value="quad9">Quad9 (9.9.9.9)</option>
+              <option value="adguard">AdGuard (94.140.14.14)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="wgPortInput" class="field-label">Port Inbound Lokal</label>
+            <input type="number" id="wgPortInput" class="input-control" min="1" max="65535" value="10808">
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" id="wgGenerateBtn" class="primary-btn">
+            Validasi &amp; Buat config.json
+          </button>
+        </div>
+
+        <div id="wgFeedbackBox" class="feedback" role="status" aria-live="polite" hidden></div>
+
+        <div id="wgOutputWrap" class="output-wrap" hidden>
+          <label for="wgOutputArea" class="field-label">Hasil sing-box config.json</label>
+          <textarea id="wgOutputArea" class="input-control code-area" rows="5" readonly></textarea>
+          <div class="actions-row split">
+            <button type="button" id="wgCopyBtn" class="secondary-btn">Salin JSON</button>
+            <button type="button" id="wgDownloadBtn" class="secondary-btn">Unduh config.json</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="eco-footer">
+      <div class="eco-left">
+        <img src="icons/icon16.png" alt="NEXA icon" width="14" height="14">
+        <span class="eco-app">NEXA VPN</span>
+        <span class="eco-ver">v1.0.3</span>
+      </div>
+      <div class="eco-badge" aria-label="Bangkit Beruang Ecosystem">
+        <span class="eco-pill">BANGKIT</span>
+        <span class="eco-label">Beruang Ecosystem</span>
+      </div>
+    </footer>
+  </div>
+  <script src="vpn-core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

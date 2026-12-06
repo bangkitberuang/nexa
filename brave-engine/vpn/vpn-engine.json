@@ -1,0 +1,17 @@
+{
+  "name": "sing-box",
+  "repository": "https://github.com/SagerNet/sing-box",
+  "license": "GPL-3.0-or-later",
+  "version": "1.14.8",
+  "tag": "v1.14.8",
+  "windowsAmd64": {
+    "asset": "sing-box-1.14.8-windows-amd64.zip",
+    "url": "https://github.com/SagerNet/sing-box/releases/download/v1.14.8/sing-box-1.14.8-windows-amd64.zip",
+    "sha256": "2d92eebbfe43cba7830eabac506309a97bf7ba6b2e8ba54543dc49baf3fb84f6"
+  },
+  "defaults": {
+    "listenHost": "127.0.0.1",
+    "listenPort": 10808,
+    "dohPreset": "cloudflare"
+  }
+}

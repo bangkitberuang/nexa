@@ -10,11 +10,11 @@ Setiap file `.patch` bernomor urut (`0001-*.patch`, `0002-*.patch`, dst.) di fol
 
 ## Roadmap 4 Tahap NEXA Engine
 
-1. **Tahap 1 — Clean Rebrand + Bloat Removal *(Aktif Sekarang)***
-   - Mengganti identitas biner ke `nexa.exe`, installer `nexa_installer.exe`, profil `BangkitBeruang/NEXA-Kitt-Browser`, GUID/CLSID Windows unik, serta ikon/wordmark NEXA.
+1. **Tahap 1 — Clean Rebrand + Bloat Removal + Welcome Page Logo *(Aktif Sekarang)***
+   - Mengganti identitas biner ke `nexa.exe`, installer `nexa_installer.exe`, profil `BangkitBeruang/NEXA-Kitt-Browser`, GUID/CLSID Windows unik, Welcome Page logo/string (`brave_logo_3d@2x.webp`, `step_header.tsx`, `brave_welcome*.grdp`), serta ikon/wordmark NEXA.
    - Mematikan Brave Rewards, Wallet, News, Talk, VPN, AI Chat, dan updater Brave sambil menjaga **Brave Shields (`adblock-rust`)** tetap aktif.
-2. **Tahap 2 — Built-in KittDesk Sidepanel Extension + Default Policies *(Sudah Staged)***
-   - Menyertakan ekstensi MV3 `kittdesk-extension/` ke `nexa_dist_extras/extensions/kittdesk/` bersama `initial_preferences`, `nexa-windows-policies.reg`, dan `Launch-NEXA-with-KittDesk.bat`.
+2. **Tahap 2 — Built-in KittDesk & Open-Source `sing-box` VPN MV3 *(Sudah Staged)***
+   - Menyertakan ekstensi MV3 `kittdesk-extension/` dan `nexa-vpn-extension/` bersama binary userspace `SagerNet/sing-box v1.14.8` (diunduh & diverifikasi SHA-256 lewat `fetch-vpn-engine.ps1`), `initial_preferences`, `nexa-windows-policies.reg`, dan `Launch-NEXA.bat`.
 3. **Tahap 3 — Custom NEXA New Tab Page + Etalase Bangkit.io**
    - Patch terfokus pada `components/brave_new_tab_ui/` untuk menampilkan halaman Start Page NEXA + Etalase aplikasi Bangkit Beruang Ecosystem & footer `[BANGKIT] Beruang Ecosystem`.
 4. **Tahap 4 — Prisma Downloader & Brave Search MCP Bridge**

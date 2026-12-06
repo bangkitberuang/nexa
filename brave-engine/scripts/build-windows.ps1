@@ -24,6 +24,7 @@ param(
   [switch]$SkipInit,
   [switch]$PrepareOnly,
   [switch]$SkipCreateDist,
+  [switch]$SkipVpnFetch,
   [int]$Jobs = 0
 )
 
@@ -37,6 +38,7 @@ $RepoRoot = Split-Path -Parent $EngineDir
 $ManifestPath = Join-Path $EngineDir "nexa-brand.json"
 $GnConfigPath = Join-Path $EngineDir "config\nexa.gn.json"
 $RebrandScript = Join-Path $ScriptDir "apply-rebrand.mjs"
+$FetchVpnScript = Join-Path $ScriptDir "fetch-vpn-engine.ps1"
 
 if (-not (Test-Path $ManifestPath)) { throw "Missing manifest: $ManifestPath" }
 if (-not (Test-Path $GnConfigPath)) { throw "Missing GN config: $GnConfigPath" }
@@ -185,10 +187,15 @@ Invoke-Checked -Exe "pnpm" -Args $CommonBuildArgs -WorkingDirectory $BraveCoreDi
 $OutDirName = if ($TargetArch -eq "x64") { $BuildType } else { "${BuildType}_$TargetArch" }
 $OutDir = Join-Path $SrcDir "out\$OutDirName"
 
-# Stage runtime preferences, policies, and KittDesk extension beside built binary
+# Stage runtime preferences, policies, KittDesk & VPN extensions beside built binary
 $ExtrasSrc = Join-Path $BraveCoreDir "nexa_dist_extras"
 if ((Test-Path $OutDir) -and (Test-Path $ExtrasSrc)) {
   Copy-Item -Path (Join-Path $ExtrasSrc "*") -Destination $OutDir -Recurse -Force
+}
+
+if ((-not $SkipVpnFetch) -and (Test-Path $OutDir) -and (Test-Path $FetchVpnScript)) {
+  Write-Host "Fetching verified open-source sing-box Windows VPN engine ..." -ForegroundColor Green
+  & $FetchVpnScript -DestDir (Join-Path $OutDir "vpn")
 }
 
 if (-not $SkipCreateDist) {
