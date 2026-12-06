@@ -1,10 +1,41 @@
 {
   "name": "nexa-kitt-browser",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "NEXA Kitt Browser - Privacy Chromium Browser with Built-in AdBlock, Integrated VPN & Native KittDesk Dock",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "bump": "npm version patch --no-git-tag-version",
+    "build:win": "electron-builder --win portable --x64",
+    "build:win:release": "npm run bump && npm run build:win",
+    "build:win-dir": "electron-builder --win --dir --x64",
+    "brave:assets": "python3 brave-engine/scripts/generate-brand-assets.py",
+    "brave:rebrand": "node brave-engine/scripts/apply-rebrand.mjs",
+    "brave:verify": "node --test test/brave-engine.test.js"
+  },
+  "build": {
+    "appId": "com.nexa.kittbrowser",
+    "productName": "NEXA Kitt Browser",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!test/**",
+      "!landing/**",
+      "!*.bat",
+      "!*.ps1",
+      "!make_shortcut.js",
+      "!dist/**"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "signAndEditExecutable": false
+    }
   },
   "keywords": [
     "browser",
@@ -18,5 +49,9 @@
   "license": "MIT",
   "dependencies": {
     "@ghostery/adblocker-electron": "^2.20.3"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0"
   }
 }

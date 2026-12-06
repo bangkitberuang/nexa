@@ -1,0 +1,15 @@
+{
+  "brave_product_name": "nexa",
+  "is_brave_origin_branded": false,
+  "enable_brave_rewards": false,
+  "enable_brave_wallet": false,
+  "enable_brave_news": false,
+  "enable_brave_talk": false,
+  "enable_brave_vpn_v1": false,
+  "enable_brave_vpn_v2": false,
+  "enable_ai_chat": false,
+  "build_omaha": false,
+  "enable_updater": false,
+  "skip_signing": true,
+  "enable_cdm_host_verification": false
+}

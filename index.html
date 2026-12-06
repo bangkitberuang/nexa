@@ -7,206 +7,279 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="mac-os-theme">
-  <!-- macOS Unified Window Header -->
+  <!-- Unified Obsidian Window Titlebar -->
   <header class="mac-titlebar">
-    <!-- Traffic Lights Controls (macOS) -->
     <div class="traffic-lights">
-      <button class="traffic-btn btn-close" id="winClose" title="Tutup"></button>
-      <button class="traffic-btn btn-minimize" id="winMinimize" title="Kecilkan"></button>
-      <button class="traffic-btn btn-maximize" id="winMaximize" title="Perbesar"></button>
+      <button class="traffic-btn btn-close" id="winClose" title="Tutup" aria-label="Tutup jendela"></button>
+      <button class="traffic-btn btn-minimize" id="winMinimize" title="Kecilkan" aria-label="Kecilkan jendela"></button>
+      <button class="traffic-btn btn-maximize" id="winMaximize" title="Perbesar" aria-label="Perbesar jendela"></button>
     </div>
 
-    <!-- App Brand & Title -->
     <div class="mac-app-branding">
       <img src="assets/nexa_logo.png" alt="NEXA Logo" class="nexa-brand-icon">
       <span class="nexa-brand-text">NEXA</span>
-      <span class="nexa-brand-tag">Kitt Browser</span>
+      <span class="nexa-brand-tag" id="nexaBrandVersion">Kitt</span>
     </div>
 
-    <!-- macOS Tab Bar (Safari / Arc style) -->
     <div class="tab-strip-container">
-      <div class="tab-strip" id="tabStrip">
-        <!-- Tabs dynamically injected here -->
-      </div>
-      <button class="new-tab-btn" id="newTabBtn" title="Tab Baru (⌘T / Ctrl+T)">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-          <line x1="12" y1="5" x2="12" y2="19"></line>
-          <line x1="5" y1="12" x2="19" y2="12"></line>
+      <div class="tab-strip" id="tabStrip" role="tablist" aria-label="Tab Browser"></div>
+      <button class="new-tab-btn" id="newTabBtn" title="Tab Baru (Ctrl+T)" aria-label="Tab Baru">
+        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14"></path>
+          <path d="M5 12h14"></path>
         </svg>
       </button>
     </div>
 
-    <!-- Window Drag Region -->
     <div class="mac-drag-spacer"></div>
   </header>
 
-  <!-- macOS Floating Navigation & Controls Toolbar -->
+  <!-- Navigation & Liquid-Glass Omnibox Toolbar -->
   <div class="mac-toolbar">
-    <!-- History & Navigation Controls -->
-    <div class="nav-button-group">
-      <button class="mac-btn mac-icon-btn" id="btnBack" title="Kembali (Alt+Left)">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="15 18 9 12 15 6"></polyline>
+    <div class="nav-button-group" role="group" aria-label="Navigasi">
+      <button class="mac-btn mac-icon-btn" id="btnBack" title="Kembali (Alt+Left)" aria-label="Kembali">
+        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 18-6-6 6-6"></path>
         </svg>
       </button>
-      <button class="mac-btn mac-icon-btn" id="btnForward" title="Maju (Alt+Right)">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 18 15 12 9 6"></polyline>
+      <button class="mac-btn mac-icon-btn" id="btnForward" title="Maju (Alt+Right)" aria-label="Maju">
+        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"></path>
         </svg>
       </button>
-      <button class="mac-btn mac-icon-btn" id="btnReload" title="Muat Ulang (Ctrl+R / ⌘R)">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M23 4v6h-6"></path>
-          <path d="M1 20v-6h6"></path>
-          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+      <button class="mac-btn mac-icon-btn" id="btnReload" title="Muat Ulang (Ctrl+R)" aria-label="Muat ulang">
+        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+          <path d="M21 3v5h-5"></path>
         </svg>
       </button>
     </div>
 
-    <!-- macOS Pill Omnibox (Address & Search Bar) -->
-    <div class="mac-omnibox">
-      <div class="omnibox-security-icon" id="securityIcon">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-        </svg>
-      </div>
-      <span id="incognitoBadge" class="incognito-badge" style="display:none;">🕶️ Penyamaran</span>
-      <input type="text" id="urlInput" class="omnibox-input" placeholder="Cari di Google atau ketik alamat situs..." spellcheck="false" autocomplete="off">
-      <div class="omnibox-actions">
-        <button class="omnibox-action-btn" id="btnBookmark" title="Simpan Bookmark (Bintang)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="starIcon">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+    <!-- Liquid-Glass Omnibox Capsule + Autocomplete -->
+    <div class="omnibox-wrap" id="omniboxWrap">
+      <div class="mac-omnibox">
+        <div class="omnibox-security-icon" id="securityIcon" title="Status Koneksi">
+          <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
           </svg>
-        </button>
+        </div>
+        <span id="incognitoBadge" class="incognito-badge hidden">
+          <svg class="ui-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="m3 3 18 18"></path>
+          </svg>
+          <span>Penyamaran</span>
+        </span>
+        <input type="text" id="urlInput" class="omnibox-input" placeholder="Cari atau ketik alamat situs..." spellcheck="false" autocomplete="off" aria-label="Bilah alamat dan pencarian" aria-autocomplete="list" aria-controls="omniboxDropdown">
+        <div class="omnibox-actions">
+          <button class="zoom-badge hidden" id="zoomBadge" title="Klik untuk reset zoom ke 100%">100%</button>
+          <button class="omnibox-action-btn" id="btnFindToggle" title="Cari di Halaman (Ctrl+F)" aria-label="Cari di halaman">
+            <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </button>
+          <button class="omnibox-action-btn" id="btnBookmark" title="Simpan Bookmark (Ctrl+D)" aria-label="Bookmark">
+            <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="starIcon" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </button>
+        </div>
       </div>
+      <div class="omnibox-dropdown hidden" id="omniboxDropdown" role="listbox" aria-label="Saran alamat dan pencarian"></div>
     </div>
 
-    <!-- macOS Right Utility Control Pills -->
+    <!-- Right Monochrome Tactile Controls -->
     <div class="toolbar-utility-group">
-      <!-- 1. Kitt Shields (Anti-Iklan) Pill -->
-      <button class="utility-pill shield-pill" id="shieldBtn" title="Kitt Shields (Anti-Iklan & Pelacak)">
-        <span class="shield-icon">🛡️</span>
+      <button class="utility-pill shield-pill" id="shieldBtn" title="Kitt Shields (Anti-Iklan &amp; Pelacak)">
+        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
         <span class="shield-label">Shields</span>
         <span class="shield-count" id="shieldCountBadge">0</span>
       </button>
 
-      <!-- 2. Integrated VPN Pill -->
-      <button class="utility-pill vpn-pill" id="vpnBtn" title="Integrated Secure VPN">
-        <span class="vpn-dot" id="vpnStatusDot"></span>
-        <span class="vpn-flag" id="vpnFlag">🇸🇬</span>
-        <span class="vpn-text" id="vpnText">VPN Off</span>
+      <button class="utility-pill vpn-pill" id="vpnBtn" title="Privasi Jaringan (Encrypted DoH &amp; Proxy)">
+        <span class="vpn-dot" id="vpnStatusDot" aria-hidden="true"></span>
+        <span class="vpn-text" id="vpnText">DNS Standar</span>
       </button>
 
-      <!-- 3. Prisma Downloader (IDM / Multi-Thread Speed) Pill -->
-      <button class="utility-pill prisma-pill" id="prismaBtn" title="Prisma Downloader (Multi-Thread 32x & Media Grabber)">
-        <span class="prisma-icon">⚡</span>
+      <button class="utility-pill prisma-pill" id="prismaBtn" title="Prisma Downloader (Multi-Koneksi &amp; Media Grabber)">
+        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
         <span class="prisma-label">Prisma</span>
         <span class="prisma-badge" id="prismaBadge">0</span>
       </button>
 
-      <!-- 4. KittDesk Dock Toggle Pill -->
-      <button class="utility-pill kittdesk-pill active-glow" id="kittDeskToggleBtn" title="Buka Panel KittDesk (Screen Mirroring & Remote HP)">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <button class="utility-pill kittdesk-pill" id="kittDeskToggleBtn" title="Buka / Tutup Panel KittDesk (Alt+K)">
+        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-          <line x1="12" y1="18" x2="12" y2="18"></line>
+          <line x1="12" y1="18" x2="12.01" y2="18"></line>
         </svg>
         <span class="kittdesk-label">KittDesk</span>
       </button>
 
-      <!-- 5. Profile Switcher Pill -->
       <button class="utility-pill profile-pill" id="profilePickerBtn" title="Ganti Profil Pengguna">
         <img src="assets/nexa_logo.png" class="profile-avatar-img" id="activeProfileAvatar" alt="Profil">
         <span class="profile-name" id="activeProfileName">Kitt</span>
       </button>
 
-      <!-- 6. History -->
-      <button class="mac-btn mac-icon-btn" id="btnHistory" title="Riwayat Penjelajahan (Ctrl+H)">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <polyline points="12 6 12 12 16 14"></polyline>
-        </svg>
-      </button>
+      <div class="toolbar-action-cluster" role="group" aria-label="Alat Browser">
+        <button class="mac-btn mac-icon-btn" id="btnScreenshot" title="Tangkap Layar (PrintScreen / Ctrl+Shift+S)" aria-label="Tangkap layar">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
+            <circle cx="12" cy="13" r="3"></circle>
+          </svg>
+        </button>
 
-      <!-- 7. Quick Settings -->
-      <button class="mac-btn mac-icon-btn" id="btnSettings" title="Pengaturan & Ekstensi">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-        </svg>
-      </button>
+        <button class="mac-btn mac-icon-btn" id="btnDevTools" title="DevTools Halaman Aktif (F12)" aria-label="DevTools">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </button>
+
+        <button class="mac-btn mac-icon-btn" id="btnHistory" title="Riwayat Penjelajahan (Ctrl+H)" aria-label="Riwayat">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </button>
+
+        <button class="mac-btn mac-icon-btn" id="btnSettings" title="Pengaturan &amp; Ekstensi" aria-label="Pengaturan">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- Chrome-Style Bookmarks Bar -->
+  <!-- Hairline Bookmarks Bar -->
   <div class="mac-bookmarks-bar" id="bookmarksBar">
-    <div class="bookmark-item" data-url="https://www.google.com">
-      <span class="bm-icon">🔍</span>
-      <span class="bm-title">Google</span>
-    </div>
-    <div class="bookmark-item" data-url="https://www.youtube.com">
-      <span class="bm-icon">🎥</span>
-      <span class="bm-title">YouTube (Tanpa Iklan)</span>
-    </div>
-    <div class="bookmark-item" data-url="https://github.com">
-      <span class="bm-icon">🐙</span>
-      <span class="bm-title">GitHub</span>
-    </div>
-    <div class="bookmark-item" data-url="https://parabot.kitt.lt">
-      <span class="bm-icon">🤖</span>
-      <span class="bm-title">KittDesk PARABOT</span>
-    </div>
-    <div class="bookmarks-dynamic" id="dynamicBookmarks">
-      <!-- User saved bookmarks will appear here -->
-    </div>
+    <div class="bookmarks-bar-items" id="dynamicBookmarks"></div>
+    <button class="bm-manager-trigger" id="btnOpenBookmarkManager" title="Pengelola Bookmark (Ctrl+Shift+O)">
+      <svg class="ui-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+      </svg>
+      <span>Kelola</span>
+    </button>
   </div>
 
-  <!-- Main View Splitter: Web Browsing Area + KittDesk Integrated Drawer -->
-  <main class="browser-body">
-    <!-- Active Tab Webviews Viewport -->
-    <div class="webviews-container" id="webviewsContainer">
-      <!-- Webviews dynamically injected here -->
-    </div>
+  <!-- Luxury Champagne Loading Progress Hairline -->
+  <div class="page-load-progress" id="pageLoadProgress" aria-hidden="true"></div>
 
-    <!-- Integrated KittDesk Slide-Out Drawer (macOS Glass Panel) -->
-    <aside class="kittdesk-drawer open" id="kittDeskDrawer">
-      <div class="drawer-header">
-        <div class="drawer-title-group">
-          <img src="assets/nexa_logo.png" class="drawer-mini-logo" alt="Logo">
-          <div class="drawer-title-text">
-            <h3>KITTDesk Sidepanel</h3>
-            <span>Mirroring 60 FPS & Remote HP</span>
-          </div>
+  <!-- Main Workspace -->
+  <main class="browser-body">
+    <div class="webviews-container" id="webviewsContainer">
+      <!-- Site Permission Prompt Banner (Camera, Mic, Location, Notifications, Screen Share) -->
+      <div class="permission-bar hidden" id="permissionBar" role="alertdialog" aria-label="Permintaan izin situs">
+        <div class="permission-bar-info">
+          <span class="permission-dot" aria-hidden="true"></span>
+          <strong id="permOriginText">Situs ini</strong>
+          <span>meminta izin akses</span>
+          <span class="permission-badge" id="permLabelText">Perangkat</span>
         </div>
-        <button class="drawer-close-btn" id="closeDrawerBtn" title="Sembunyikan Panel (Alt+K)">✕</button>
+        <div class="permission-bar-actions">
+          <label class="permission-remember">
+            <input type="checkbox" id="permRememberCheck" checked>
+            <span>Ingat situs ini</span>
+          </label>
+          <button class="btn-setting-action" id="btnPermDeny">Tolak</button>
+          <button class="btn-setting-action primary" id="btnPermAllow">Izinkan</button>
+        </div>
       </div>
 
-      <!-- KittDesk Interactive Workspace -->
+      <!-- Floating Liquid-Glass Find Bar -->
+      <div class="find-bar hidden" id="findBar" role="search" aria-label="Cari di halaman">
+        <input type="text" id="findInput" placeholder="Cari teks di halaman..." autocomplete="off" aria-label="Cari teks di halaman">
+        <span class="find-count" id="findCount">0/0</span>
+        <button class="find-nav-btn" id="findPrevBtn" title="Sebelumnya (Shift+Enter)" aria-label="Hasil sebelumnya">
+          <svg class="ui-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"></path>
+          </svg>
+        </button>
+        <button class="find-nav-btn" id="findNextBtn" title="Berikutnya (Enter)" aria-label="Hasil berikutnya">
+          <svg class="ui-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </button>
+        <button class="find-nav-btn" id="findCloseBtn" title="Tutup (Esc)" aria-label="Tutup pencarian">
+          <svg class="ui-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Interactive Region Screenshot Snip Overlay -->
+      <div class="snip-overlay hidden" id="snipOverlay" role="dialog" aria-label="Pilih area tangkapan layar">
+        <div class="snip-hint-bar" id="snipHintBar">
+          <span>Seret mouse untuk memilih area screenshot — tekan Esc untuk batal</span>
+          <button class="btn-setting-action" id="btnCancelSnip">Batal</button>
+        </div>
+        <div class="snip-selection-box hidden" id="snipSelectionBox"></div>
+      </div>
+
+      <!-- Floating Bottom-Left Link Target Preview Pill -->
+      <div class="link-status-pill hidden" id="linkStatusPill" aria-hidden="true"></div>
+    </div>
+
+    <aside class="kittdesk-drawer closed" id="kittDeskDrawer" aria-label="KITTDesk Sidepanel">
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <img src="assets/nexa_logo.png" class="drawer-mini-logo" alt="NEXA Logo">
+          <div class="drawer-title-text">
+            <h3>KITTDesk Sidepanel</h3>
+            <span>Transfer, Mirroring &amp; Remote HP</span>
+          </div>
+        </div>
+        <button class="drawer-close-btn" id="closeDrawerBtn" title="Sembunyikan Panel (Alt+K)" aria-label="Sembunyikan panel KittDesk">
+          <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
       <div class="drawer-content">
-        <!-- APK Quick Helper Banner -->
         <div class="apk-helper-banner" id="apkHelperBanner">
           <div class="apk-helper-text">
-            <strong>📱 Belum punya aplikasi Android KittDesk?</strong>
-            <span>Pindai QR atau unduh file APK langsung ke HP Anda.</span>
+            <strong class="title-with-icon">
+              <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+              <span>Aplikasi Android KittDesk</span>
+            </strong>
+            <span>Letakkan <code>KittDesk.apk</code> di folder Downloads atau <code>assets/</code>.</span>
           </div>
-          <button class="btn-apk-download" id="btnDownloadApkDirect">Unduh KittDesk.apk</button>
+          <button class="btn-apk-download" id="btnDownloadApkDirect">Cek APK</button>
         </div>
 
-        <iframe src="kittdesk-extension/sidepanel.html" class="kittdesk-frame" id="kittDeskFrame"></iframe>
+        <iframe src="kittdesk-extension/sidepanel.html" class="kittdesk-frame" id="kittDeskFrame" title="KITTDesk Sidepanel"></iframe>
       </div>
     </aside>
   </main>
 
-  <!-- macOS Floating Popovers -->
-
   <!-- 1. Shields Popover -->
-  <div class="mac-popover" id="shieldPopover" style="display:none;">
+  <div class="mac-popover hidden" id="shieldPopover" role="dialog" aria-label="Kitt Shields">
     <div class="popover-header">
       <div class="popover-title">
-        <span>🛡️ Kitt Shields</span>
-        <span class="popover-badge green">Aktif</span>
+        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <span>Kitt Shields</span>
+        <span class="popover-badge green" id="shieldStatusBadge">Aktif</span>
       </div>
-      <label class="mac-switch">
+      <label class="mac-switch" aria-label="Aktifkan Kitt Shields">
         <input type="checkbox" id="shieldToggleInput" checked>
         <span class="slider"></span>
       </label>
@@ -215,270 +288,524 @@
     <div class="stats-grid">
       <div class="stat-box">
         <span class="stat-value" id="statAdsBlocked">0</span>
-        <span class="stat-label">Iklan Dibersihkan</span>
+        <span class="stat-label">Iklan Diblokir</span>
       </div>
       <div class="stat-box">
         <span class="stat-value" id="statTrackersBlocked">0</span>
-        <span class="stat-label">Pelacak Dicegat</span>
+        <span class="stat-label">Pelacak / Parameter</span>
       </div>
     </div>
     <div class="popover-footer">
-      <span class="popover-info">Melindungi privasi dan mempercepat rendering hingga 3x lipat.</span>
+      <span class="popover-info" id="shieldEngineInfo">Menginisialisasi filter Ghostery...</span>
     </div>
   </div>
 
-  <!-- 2. VPN Popover -->
-  <div class="mac-popover" id="vpnPopover" style="display:none;">
+  <!-- 2. Network Privacy Popover (Real DoH & Proxy) -->
+  <div class="mac-popover network-popover hidden" id="vpnPopover" role="dialog" aria-label="Privasi Jaringan">
     <div class="popover-header">
       <div class="popover-title">
-        <span>🌐 NEXA Secure VPN</span>
-        <span class="popover-badge" id="vpnPopoverBadge">Terputus</span>
+        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M2 12h20"></path>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+        <span>Privasi Jaringan</span>
+        <span class="popover-badge" id="vpnPopoverBadge">Standar</span>
       </div>
-      <label class="mac-switch">
-        <input type="checkbox" id="vpnToggleInput">
-        <span class="slider"></span>
-      </label>
     </div>
     <div class="popover-divider"></div>
-    <div class="vpn-locations-list" id="vpnLocationsList">
-      <div class="vpn-location-item active" data-profile="sg">
-        <span class="loc-flag">🇸🇬</span>
-        <div class="loc-details">
-          <span class="loc-name">Singapura (Ultra Fast)</span>
-          <span class="loc-meta">103.253.144.18 • 18 ms</span>
+
+    <div class="network-section">
+      <div class="network-section-head">
+        <div>
+          <strong>DNS Terenkripsi (DoH)</strong>
+          <small>Cegah penyadapan &amp; blokir DNS ISP</small>
         </div>
-        <span class="loc-check">✓</span>
+        <label class="mac-switch" aria-label="Aktifkan DNS over HTTPS">
+          <input type="checkbox" id="dohToggleInput">
+          <span class="slider"></span>
+        </label>
       </div>
-      <div class="vpn-location-item" data-profile="jp">
-        <span class="loc-flag">🇯🇵</span>
-        <div class="loc-details">
-          <span class="loc-name">Tokyo (Secure Tunnel)</span>
-          <span class="loc-meta">133.242.18.90 • 62 ms</span>
-        </div>
-        <span class="loc-check"></span>
+      <div class="vpn-locations-list" id="dohProvidersList"></div>
+      <div class="custom-doh-row">
+        <input type="text" id="customDohInput" class="prisma-input" placeholder="URL DoH kustom: https://..." aria-label="URL DoH kustom">
+        <button class="btn-setting-action" id="btnApplyCustomDoh">Pakai</button>
       </div>
-      <div class="vpn-location-item" data-profile="de">
-        <span class="loc-flag">🇩🇪</span>
-        <div class="loc-details">
-          <span class="loc-name">Frankfurt (Privacy Guard)</span>
-          <span class="loc-meta">159.69.112.44 • 145 ms</span>
+    </div>
+
+    <div class="popover-divider"></div>
+
+    <div class="network-section">
+      <div class="network-section-head">
+        <div>
+          <strong>Proxy Kustom (SOCKS5 / HTTP)</strong>
+          <small>Rutekan trafik lewat proxy Anda sendiri</small>
         </div>
-        <span class="loc-check"></span>
+        <label class="mac-switch" aria-label="Aktifkan Proxy Kustom">
+          <input type="checkbox" id="proxyToggleInput">
+          <span class="slider"></span>
+        </label>
       </div>
-      <div class="vpn-location-item" data-profile="doh">
-        <span class="loc-flag">🛡️</span>
-        <div class="loc-details">
-          <span class="loc-name">Cloudflare Encrypted DoH</span>
-          <span class="loc-meta">1.1.1.1 • DNS Privacy</span>
+      <div class="proxy-form">
+        <select id="proxyModeSelect" class="setting-select full-width" aria-label="Mode Proxy">
+          <option value="manual">Manual (SOCKS5 / HTTP / HTTPS)</option>
+          <option value="pac">PAC Script URL</option>
+        </select>
+        <input type="text" id="proxyUrlInput" class="prisma-input" placeholder="socks5://127.0.0.1:1080" aria-label="Alamat Proxy atau PAC URL">
+        <input type="text" id="proxyBypassInput" class="prisma-input" placeholder="Bypass: localhost,127.0.0.1" aria-label="Daftar domain bypass proxy">
+        <div class="proxy-actions-row">
+          <button class="btn-setting-action primary" id="btnApplyProxy">Simpan Proxy</button>
+          <button class="btn-setting-action" id="btnVerifyProxy">Uji Resolusi</button>
         </div>
-        <span class="loc-check"></span>
+        <small class="proxy-verify-result" id="proxyVerifyResult"></small>
       </div>
     </div>
   </div>
 
   <!-- 3. Prisma Downloader Popover -->
-  <div class="mac-popover prisma-popover" id="prismaPopover" style="display:none;">
+  <div class="mac-popover prisma-popover hidden" id="prismaPopover" role="dialog" aria-label="Prisma Downloader">
     <div class="popover-header">
       <div class="popover-title">
-        <span>⚡ Prisma Downloader</span>
-        <span class="popover-badge green" id="prismaSpeedBadge">32x Koneksi</span>
+        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Prisma Downloader</span>
+        <span class="popover-badge" id="prismaSpeedBadge">Multi-Range</span>
       </div>
-      <label class="mac-switch" title="Tangkap Unduhan Otomatis (IDM Mode)">
+      <label class="mac-switch" title="Tangkap Unduhan Otomatis" aria-label="Tangkap unduhan otomatis">
         <input type="checkbox" id="prismaAutoCaptureToggle" checked>
         <span class="slider"></span>
       </label>
     </div>
     <div class="popover-divider"></div>
 
-    <!-- Prisma Tab Selector -->
-    <div class="prisma-nav-tabs">
-      <button class="prisma-tab-btn active" id="tabPrismaActive">Antrean</button>
-      <button class="prisma-tab-btn" id="tabPrismaGrabber">Sedot Media</button>
-      <button class="prisma-tab-btn" id="tabPrismaAdd">Tambah Link</button>
+    <div class="prisma-nav-tabs" role="tablist">
+      <button class="prisma-tab-btn active" id="tabPrismaActive" role="tab">Antrean &amp; Riwayat</button>
+      <button class="prisma-tab-btn" id="tabPrismaGrabber" role="tab">Sedot Media</button>
+      <button class="prisma-tab-btn" id="tabPrismaAdd" role="tab">Unduh Langsung</button>
     </div>
 
-    <!-- 1. Active Downloads List -->
     <div class="prisma-tab-panel" id="panelPrismaActive">
       <div class="prisma-downloads-container" id="prismaDownloadsList">
         <div class="prisma-empty-state" id="prismaEmptyState">
-          <span class="empty-icon">📥</span>
+          <span class="empty-icon-wrap" aria-hidden="true">
+            <svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </span>
           <p>Belum ada unduhan aktif.</p>
-          <small>Unduhan browser otomatis ditangkap dengan multi-thread 32 koneksi.</small>
+          <small>Unduhan browser &amp; link langsung akan tampil di sini.</small>
         </div>
       </div>
     </div>
 
-    <!-- 2. Media Grabber Panel (yt-dlp Engine) -->
-    <div class="prisma-tab-panel" id="panelPrismaGrabber" style="display:none;">
+    <div class="prisma-tab-panel hidden" id="panelPrismaGrabber">
       <div class="prisma-input-group">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-          <label style="margin:0;">URL Video (YouTube / TikTok / IG)</label>
-          <button id="btnAutoPasteCurrentTab" type="button" style="background:rgba(56, 189, 248, 0.15); border:1px solid rgba(56, 189, 248, 0.35); color:#38BDF8; font-size:11px; font-weight:600; cursor:pointer; padding:2px 8px; border-radius:12px;">
-            📋 Tempel URL Tab Ini
+        <div class="input-label-row">
+          <label for="prismaMediaUrlInput">URL Video (YouTube / TikTok / IG)</label>
+          <button id="btnAutoPasteCurrentTab" type="button" class="btn-chip">
+            <svg class="ui-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+            </svg>
+            <span>Tempel URL Tab</span>
           </button>
         </div>
         <input type="text" id="prismaMediaUrlInput" placeholder="https://youtube.com/watch?v=..." class="prisma-input">
       </div>
-      <div class="prisma-format-selector">
-        <label><input type="radio" name="mediaFormat" value="bestvideo" checked> Video Terbaik (Up to 4K/8K)</label>
-        <label><input type="radio" name="mediaFormat" value="mp3"> Audio Saja (MP3 320kbps)</label>
+      <div class="prisma-format-selector" role="radiogroup" aria-label="Format unduhan media">
+        <label><input type="radio" name="mediaFormat" value="bestvideo" checked> Video Resolusi Tertinggi (MP4)</label>
+        <label><input type="radio" name="mediaFormat" value="mp3"> Audio Saja (MP3)</label>
       </div>
-      <button class="btn-prisma-action" id="btnGrabMedia">⚡ Sedot Video / Audio</button>
+      <small class="prisma-hint" id="ytDlpStatusHint"></small>
+      <button class="btn-prisma-action" id="btnGrabMedia">Sedot Video / Audio</button>
     </div>
 
-    <!-- 3. Add Custom URL Panel -->
-    <div class="prisma-tab-panel" id="panelPrismaAdd" style="display:none;">
+    <div class="prisma-tab-panel hidden" id="panelPrismaAdd">
       <div class="prisma-input-group">
-        <label>Link Unduhan Langsung (Direct Link)</label>
+        <label for="prismaDirectUrlInput">Link Unduhan Langsung (HTTP/HTTPS)</label>
         <input type="text" id="prismaDirectUrlInput" placeholder="https://example.com/file.zip" class="prisma-input">
       </div>
-      <button class="btn-prisma-action" id="btnStartDirectDownload">Mulai Akselerasi Unduhan</button>
+      <button class="btn-prisma-action" id="btnStartDirectDownload">Mulai Unduh Multi-Koneksi</button>
     </div>
 
     <div class="popover-footer prisma-footer">
-      <button class="btn-open-downloads" id="btnOpenDownloadsFolder">📂 Buka Folder Unduhan</button>
-      <span>Ditenagai <b>PRISMA Kitt Downloader Cepat</b>.</span>
+      <button class="btn-open-downloads" id="btnOpenDownloadsFolder">
+        <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+        </svg>
+        <span>Folder Unduhan</span>
+      </button>
+      <button class="btn-open-downloads" id="btnClearDownloadHistory">
+        <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 6h18"></path>
+          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+        </svg>
+        <span>Bersihkan Riwayat</span>
+      </button>
     </div>
   </div>
 
   <!-- 4. Settings & Extensions Popover -->
-  <div class="mac-popover settings-popover" id="settingsPopover" style="display:none;">
+  <div class="mac-popover settings-popover hidden" id="settingsPopover" role="dialog" aria-label="Pengaturan &amp; Ekstensi">
     <div class="popover-header">
       <div class="popover-title">
-        <span>⚙️ Pengaturan & Ekstensi</span>
+        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>Pengaturan &amp; Ekstensi</span>
       </div>
-      <button class="popover-close-x" id="closeSettingsBtn">✕</button>
+      <button class="popover-close-x" id="closeSettingsBtn" aria-label="Tutup pengaturan">
+        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
     </div>
     <div class="popover-divider"></div>
 
-    <!-- Setting 0: Incognito & History Quick Actions -->
-    <div class="setting-row" style="background: rgba(168, 85, 247, 0.08); padding: 10px; border-radius: var(--mac-radius-md); border: 1px solid rgba(168, 85, 247, 0.25);">
+    <div class="setting-row incognito-cta-row">
       <div class="setting-info">
-        <strong style="color: #C084FC;">🕶️ Tab Penyamaran (Incognito)</strong>
+        <strong class="title-with-icon">
+          <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="m3 3 18 18"></path>
+          </svg>
+          <span>Tab Penyamaran (Incognito)</span>
+        </strong>
         <small>Browsing privat tanpa riwayat (Ctrl+Shift+N)</small>
       </div>
-      <button class="btn-setting-action" id="btnOpenIncognitoTab" style="background: #9333EA; border-color: #A855F7; color: white;">Buka</button>
+      <button class="btn-setting-action primary" id="btnOpenIncognitoTab">Buka</button>
     </div>
 
     <div class="setting-row">
       <div class="setting-info">
-        <strong>🕒 Riwayat Penjelajahan (History)</strong>
-        <small>Daftar situs yang telah dikunjungi (Ctrl+H)</small>
+        <strong class="title-with-icon">
+          <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Riwayat Penjelajahan</span>
+        </strong>
+        <small>Daftar situs yang dikunjungi (Ctrl+H)</small>
       </div>
       <button class="btn-setting-action" id="btnOpenHistoryFromSettings">Lihat</button>
     </div>
 
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>Cetak, Simpan PDF &amp; Halaman</strong>
+        <small>Ctrl+P cetak, Ctrl+S simpan HTML, F11 layar penuh</small>
+      </div>
+      <div class="setting-btn-group">
+        <button class="btn-setting-action" id="btnPrintPageFromSettings" title="Cetak Halaman (Ctrl+P)">Cetak</button>
+        <button class="btn-setting-action" id="btnSavePdfFromSettings" title="Ekspor halaman ke PDF">PDF</button>
+        <button class="btn-setting-action" id="btnSavePageFromSettings" title="Simpan Halaman HTML (Ctrl+S)">HTML</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>Mode Layar Penuh</strong>
+        <small>Tampilkan jendela penuh tanpa batas (F11)</small>
+      </div>
+      <button class="btn-setting-action" id="btnFullscreenFromSettings">Layar Penuh</button>
+    </div>
+
     <div class="popover-divider"></div>
 
-    <!-- Setting 1: Search Engine -->
     <div class="setting-row">
       <div class="setting-info">
         <strong>Mesin Pencari Default</strong>
-        <small>Digunakan saat mengetik di bilah alamat</small>
+        <small>Digunakan di bilah alamat &amp; tab baru</small>
       </div>
-      <select class="setting-select" id="searchEngineSelect">
+      <select class="setting-select" id="searchEngineSelect" aria-label="Mesin pencari default">
         <option value="google">Google</option>
-        <option value="duckduckgo">DuckDuckGo (Privasi)</option>
+        <option value="duckduckgo">DuckDuckGo</option>
         <option value="bing">Bing</option>
       </select>
     </div>
 
-    <!-- Setting 2: Shields Level -->
     <div class="setting-row">
       <div class="setting-info">
-        <strong>Filter Kosmetik Iklan (Cosmetic Hiding)</strong>
-        <small>Menyembunyikan ruang kosong bekas iklan</small>
+        <strong>Filter Kosmetik Iklan</strong>
+        <small>Sembunyikan ruang kosong bekas iklan</small>
       </div>
-      <label class="mac-switch">
+      <label class="mac-switch" aria-label="Filter kosmetik iklan">
         <input type="checkbox" id="settingCosmeticToggle" checked>
         <span class="slider"></span>
       </label>
     </div>
 
-    <!-- Setting 3: YouTube Ad Auto-Skip -->
     <div class="setting-row">
       <div class="setting-info">
         <strong>Lewati Iklan YouTube Otomatis</strong>
-        <small>Mencegat dan mempercepat video ads</small>
+        <small>Percepat &amp; klik skip video iklan</small>
       </div>
-      <label class="mac-switch">
+      <label class="mac-switch" aria-label="Lewati iklan YouTube otomatis">
         <input type="checkbox" id="settingYtSkipToggle" checked>
         <span class="slider"></span>
       </label>
     </div>
 
-    <!-- Setting 4: Downloads Folder -->
     <div class="setting-row">
       <div class="setting-info">
-        <strong>Lokasi Berkas Unduhan</strong>
-        <small>Folder penyimpanan berkas Prisma & browser</small>
+        <strong>Tampilkan Bilah Bookmark</strong>
+        <small>Tampil atau sembunyikan bilah (Ctrl+Shift+B)</small>
       </div>
-      <button class="btn-setting-action" id="btnSettingOpenDownloads">Buka Folder</button>
+      <label class="mac-switch" aria-label="Tampilkan bilah bookmark">
+        <input type="checkbox" id="settingBookmarksBarToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong class="title-with-icon">
+          <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+          </svg>
+          <span>Pengelola Bookmark</span>
+        </strong>
+        <small>Atur folder, impor/ekspor HTML (Ctrl+Shift+O)</small>
+      </div>
+      <button class="btn-setting-action" id="btnOpenBookmarksFromSettings">Kelola</button>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong class="title-with-icon">
+          <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h18"></path>
+            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+          </svg>
+          <span>Hapus Riwayat, Cookie &amp; Cache</span>
+        </strong>
+        <small>Bersihkan sesi, cookie &amp; jejak (Ctrl+Shift+Del)</small>
+      </div>
+      <button class="btn-setting-action btn-danger-soft" id="btnOpenClearDataFromSettings">Hapus Data</button>
     </div>
 
     <div class="popover-divider"></div>
 
-    <!-- Setting 5: Extensions Management -->
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>Mode Siluman (Clean Chrome UA)</strong>
+        <small>Sembunyikan identitas Electron dari situs</small>
+      </div>
+      <label class="mac-switch" aria-label="Mode siluman">
+        <input type="checkbox" id="settingCleanUaToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>Blokir Cookie Pihak Ketiga</strong>
+        <small>Cegah pelacakan lintas situs (ala Brave)</small>
+      </div>
+      <label class="mac-switch" aria-label="Blokir cookie pihak ketiga">
+        <input type="checkbox" id="settingBlock3pCookiesToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>Proteksi Kebocoran IP WebRTC</strong>
+        <small>Cegah bocornya IP lokal lewat WebRTC</small>
+      </div>
+      <label class="mac-switch" aria-label="Proteksi kebocoran IP WebRTC">
+        <input type="checkbox" id="settingWebRtcToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>Perlindungan Fingerprint</strong>
+        <small>Samarkan webdriver &amp; acak canvas pasif</small>
+      </div>
+      <label class="mac-switch" aria-label="Perlindungan fingerprint">
+        <input type="checkbox" id="settingFingerprintToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="popover-divider"></div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>Lokasi Berkas Unduhan</strong>
+        <small>Folder penyimpanan Prisma &amp; browser</small>
+      </div>
+      <button class="btn-setting-action" id="btnSettingOpenDownloads">Buka</button>
+    </div>
+
+    <div class="popover-divider"></div>
+
     <div class="settings-extensions-section">
       <div class="setting-info">
         <strong>Ekstensi Chrome Terpasang</strong>
       </div>
-      <div class="extension-item">
-        <span class="ext-badge">MV3</span>
-        <div class="ext-meta">
-          <span class="ext-name">KittDesk Sidepanel v1.0.0</span>
-          <span class="ext-status">Aktif Terintegrasi</span>
-        </div>
-      </div>
-      <button class="btn-load-extension" id="btnLoadCustomExt">➕ Muat Ekstensi Unpacked (Folder)</button>
+      <div id="loadedExtensionsList" class="extensions-list"></div>
+      <button class="btn-load-extension" id="btnLoadCustomExt">
+        <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14"></path>
+          <path d="M5 12h14"></path>
+        </svg>
+        <span>Muat Ekstensi Unpacked (Folder)</span>
+      </button>
     </div>
 
     <div class="popover-divider"></div>
 
-    <!-- Setting 6: Chrome Import -->
     <div class="setting-row">
       <div class="setting-info">
-        <strong>Impor Data Google Chrome</strong>
-        <small>Ambil profil, avatar & bookmark otomatis</small>
+        <strong>Profil &amp; Impor Chrome</strong>
+        <small>Pisahkan sesi login &amp; impor bookmark</small>
       </div>
       <button class="btn-setting-action primary" id="btnOpenProfilePicker">Kelola Profil</button>
     </div>
 
     <div class="popover-footer">
-      <span><b>NEXA Kitt Browser</b> v1.0.0 • Chromium 130 Engine</span>
+      <span id="appVersionFooter"><b>NEXA Kitt Browser</b></span>
     </div>
   </div>
 
-  <!-- 5. Fullscreen Chrome-Style Profile Chooser Modal -->
-  <div class="profile-modal-overlay" id="profileModalOverlay" style="display:none;">
+  <!-- 4b. Add & Edit Bookmark Popover -->
+  <div class="mac-popover bookmark-popover hidden" id="bookmarkPopover" role="dialog" aria-label="Bookmark">
+    <div class="popover-header">
+      <div class="popover-title">
+        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        <span id="bmPopoverHeading">Bookmark Ditambahkan</span>
+      </div>
+      <button class="popover-close-x" id="bmPopoverCloseBtn" aria-label="Tutup popover bookmark">
+        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="popover-divider"></div>
+    <div class="bm-form-group">
+      <label for="bmEditTitle">Nama</label>
+      <input type="text" id="bmEditTitle" class="prisma-input" placeholder="Nama halaman">
+    </div>
+    <div class="bm-form-group">
+      <label for="bmEditFolder">Folder</label>
+      <select id="bmEditFolder" class="setting-select full-width"></select>
+    </div>
+    <div class="bm-popover-actions">
+      <button class="btn-setting-action" id="bmMoreManagerBtn">Lainnya...</button>
+      <div class="bm-popover-actions-right">
+        <button class="btn-setting-action btn-danger-soft" id="bmRemoveBtn">Hapus</button>
+        <button class="btn-setting-action primary" id="bmDoneBtn">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4c. Bookmark Folder Dropdown & Context Menu -->
+  <div class="bm-floating-menu hidden" id="bookmarkFolderMenu" role="menu"></div>
+  <div class="bm-floating-menu hidden" id="bookmarkContextMenu" role="menu"></div>
+
+  <!-- 4d. Native Screenshot Preview & Export Popover -->
+  <div class="mac-popover screenshot-popover hidden" id="screenshotPopover" role="dialog" aria-label="Tangkap Layar">
+    <div class="popover-header">
+      <div class="popover-title">
+        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
+          <circle cx="12" cy="13" r="3"></circle>
+        </svg>
+        <span>Tangkap Layar</span>
+        <span class="popover-badge" id="screenshotDimBadge">Siap</span>
+      </div>
+      <button class="popover-close-x" id="closeScreenshotBtn" aria-label="Tutup panel tangkap layar">
+        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="popover-divider"></div>
+
+    <div class="prisma-nav-tabs" role="tablist" aria-label="Mode tangkapan layar">
+      <button class="prisma-tab-btn active" id="btnShotModePage" role="tab" aria-selected="true">Halaman</button>
+      <button class="prisma-tab-btn" id="btnShotModeArea" role="tab" aria-selected="false">Pilih Area</button>
+      <button class="prisma-tab-btn" id="btnShotModeWindow" role="tab" aria-selected="false">Jendela</button>
+    </div>
+
+    <div class="screenshot-preview-box">
+      <img id="screenshotPreviewImg" class="screenshot-preview-img hidden" alt="Pratinjau tangkapan layar">
+      <span class="screenshot-status-text" id="screenshotStatusText">Menangkap layar...</span>
+    </div>
+
+    <div class="screenshot-actions-stack">
+      <button class="btn-prisma-action" id="btnSaveScreenshotQuick">Simpan PNG ke Downloads</button>
+      <div class="screenshot-actions-row">
+        <button class="btn-open-downloads" id="btnSaveScreenshotAs">Simpan Sebagai...</button>
+        <button class="btn-open-downloads" id="btnCopyScreenshot">Salin Clipboard</button>
+        <button class="btn-open-downloads" id="btnRetakeScreenshot">Ulang</button>
+      </div>
+    </div>
+
+    <div class="screenshot-saved-row hidden" id="screenshotSavedRow">
+      <span class="screenshot-saved-name" id="screenshotSavedName"></span>
+      <button class="btn-setting-action" id="btnOpenSavedScreenshot">Buka Folder</button>
+    </div>
+  </div>
+
+  <!-- 5. Profile Chooser Modal -->
+  <div class="profile-modal-overlay hidden" id="profileModalOverlay" role="dialog" aria-modal="true" aria-label="Pilih Profil">
     <div class="profile-modal-window">
-      <button class="profile-modal-close" id="closeProfileModalBtn">✕</button>
-      
+      <button class="profile-modal-close" id="closeProfileModalBtn" aria-label="Tutup jendela profil">
+        <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+
       <div class="profile-modal-header">
-        <img src="assets/nexa_logo.png" class="profile-modal-logo" alt="Logo">
-        <h2>Siapa yang menggunakan NEXA Kitt Browser?</h2>
-        <p>Dengan profil NEXA, Anda dapat memisahkan semua data akun, sesi login, dan bookmark. Terhubung langsung dengan profil Google Chrome Anda.</p>
+        <img src="assets/nexa_logo.png" class="profile-modal-logo" alt="NEXA Logo">
+        <h2>Pilih Profil NEXA Kitt Browser</h2>
+        <p>Setiap profil memiliki partisi cookie dan sesi login terpisah, serta dapat mengimpor bookmark dari Google Chrome.</p>
       </div>
 
-      <div class="profile-cards-grid" id="profileCardsGrid">
-        <!-- Profile cards loaded from Chrome dynamically -->
-      </div>
+      <div class="profile-cards-grid" id="profileCardsGrid"></div>
 
       <div class="profile-modal-footer">
-        <div style="display: flex; gap: 8px;">
+        <div class="modal-footer-actions">
           <button class="btn-guest-mode" id="btnGuestMode">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-            Mode Tamu
+            <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Mode Tamu</span>
           </button>
-          <button class="btn-guest-mode" id="btnIncognitoMode" style="background: rgba(168, 85, 247, 0.15); border-color: rgba(168, 85, 247, 0.4); color: #D8B4FE;">
-            🕶️ Mode Penyamaran (Incognito)
+          <button class="btn-guest-mode btn-incognito-accent" id="btnIncognitoMode">
+            <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="m3 3 18 18"></path>
+            </svg>
+            <span>Tab Penyamaran</span>
           </button>
         </div>
 
         <div class="profile-startup-toggle">
-          <label>Tampilkan saat memulai</label>
+          <label for="profileStartupToggle">Tampilkan saat memulai</label>
           <label class="mac-switch">
-            <input type="checkbox" id="profileStartupToggle" checked>
+            <input type="checkbox" id="profileStartupToggle">
             <span class="slider"></span>
           </label>
         </div>
@@ -487,39 +814,179 @@
   </div>
 
   <!-- 6. History Modal Overlay -->
-  <div class="profile-modal-overlay" id="historyModalOverlay" style="display:none;">
-    <div class="profile-modal-window" style="max-width: 680px; width: 92%;">
-      <button class="profile-modal-close" id="closeHistoryModalBtn">✕</button>
-      
-      <div class="profile-modal-header" style="text-align: left; padding-bottom: 12px; margin-bottom: 12px;">
-        <div style="display: flex; align-items: center; justify-content: space-between;">
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.3); display: flex; align-items: center; justify-content: center; font-size: 18px;">
-              🕒
+  <div class="profile-modal-overlay hidden" id="historyModalOverlay" role="dialog" aria-modal="true" aria-label="Riwayat Penjelajahan">
+    <div class="profile-modal-window history-modal-window">
+      <button class="profile-modal-close" id="closeHistoryModalBtn" aria-label="Tutup riwayat">
+        <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+
+      <div class="profile-modal-header history-modal-header">
+        <div class="history-header-top">
+          <div class="history-title-group">
+            <div class="history-icon-badge" aria-hidden="true">
+              <svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
             </div>
             <div>
-              <h2 style="font-size: 18px; margin: 0; color: #F8FAFC;">Riwayat Penjelajahan</h2>
-              <p style="margin: 2px 0 0 0; font-size: 12px; color: var(--mac-text-muted);">Situs yang telah Anda kunjungi di NEXA Kitt Browser</p>
+              <h2>Riwayat Penjelajahan</h2>
+              <p>Situs yang telah Anda kunjungi di NEXA Kitt Browser</p>
             </div>
           </div>
-          <button class="btn-clear-history" id="btnClearAllHistory" style="padding: 7px 14px; border-radius: var(--mac-radius-pill); background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #FCA5A5; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s;">
-            🗑️ Hapus Semua Riwayat
-          </button>
+          <div class="history-header-actions">
+            <button class="btn-setting-action" id="btnOpenClearDataFromHistory">Kelola Cookie &amp; Cache</button>
+            <button class="btn-clear-history" id="btnClearAllHistory">Hapus Semua</button>
+          </div>
         </div>
       </div>
 
-      <!-- Search History Bar -->
-      <div style="margin-bottom: 14px; position: relative;">
-        <input type="text" id="historySearchInput" placeholder="Cari dalam riwayat penjelajahan..." style="width: 100%; box-sizing: border-box; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--mac-border); border-radius: 8px; padding: 10px 14px 10px 38px; color: white; font-size: 13px; outline: none;">
-        <span style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--mac-text-muted);">🔍</span>
+      <div class="history-search-wrap">
+        <input type="text" id="historySearchInput" placeholder="Cari dalam riwayat penjelajahan..." autocomplete="off" aria-label="Cari riwayat penjelajahan">
+        <span class="history-search-icon" aria-hidden="true">
+          <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </span>
       </div>
 
-      <!-- History List Container -->
-      <div class="history-list-container" id="historyListContainer" style="max-height: 420px; overflow-y: auto; padding-right: 4px;">
-        <!-- Injected dynamically -->
+      <div class="history-list-container" id="historyListContainer"></div>
+    </div>
+  </div>
+
+  <!-- 7. Bookmark Manager Modal -->
+  <div class="profile-modal-overlay hidden" id="bookmarkManagerOverlay" role="dialog" aria-modal="true" aria-label="Pengelola Bookmark">
+    <div class="profile-modal-window bm-manager-window">
+      <button class="profile-modal-close" id="closeBmManagerBtn" aria-label="Tutup pengelola bookmark">
+        <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+
+      <div class="bm-manager-header">
+        <div class="history-title-group">
+          <div class="history-icon-badge" aria-hidden="true">
+            <svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+            </svg>
+          </div>
+          <div>
+            <h2>Pengelola Bookmark</h2>
+            <p>Atur folder, edit tautan, dan impor/ekspor standar Chrome &amp; Brave</p>
+          </div>
+        </div>
+        <div class="bm-manager-toolbar">
+          <input type="text" id="bmManagerSearch" class="prisma-input bm-search-input" placeholder="Cari bookmark..." aria-label="Cari bookmark">
+          <button class="btn-setting-action" id="bmNewFolderBtn">+ Folder</button>
+          <button class="btn-setting-action primary" id="bmNewUrlBtn">+ Bookmark</button>
+          <button class="btn-setting-action" id="bmImportHtmlBtn">Impor HTML</button>
+          <button class="btn-setting-action" id="bmExportHtmlBtn">Ekspor HTML</button>
+        </div>
+      </div>
+
+      <div class="bm-inline-editor hidden" id="bmInlineEditor">
+        <input type="text" id="bmInlineTitle" class="prisma-input" placeholder="Nama" aria-label="Nama bookmark atau folder">
+        <input type="text" id="bmInlineUrl" class="prisma-input" placeholder="https://..." aria-label="URL bookmark">
+        <select id="bmInlineFolder" class="setting-select" aria-label="Folder tujuan"></select>
+        <button class="btn-setting-action primary" id="bmInlineSaveBtn">Simpan</button>
+        <button class="btn-setting-action" id="bmInlineCancelBtn">Batal</button>
+      </div>
+
+      <div class="bm-manager-body">
+        <aside class="bm-folder-sidebar" id="bmFolderSidebar"></aside>
+        <section class="bm-items-container" id="bmItemsContainer"></section>
       </div>
     </div>
   </div>
+
+  <!-- 8. Clear Browsing Data & Cookie Inspector Modal (Ctrl+Shift+Delete) -->
+  <div class="profile-modal-overlay hidden" id="clearDataOverlay" role="dialog" aria-modal="true" aria-label="Hapus Data &amp; Kelola Cookie">
+    <div class="profile-modal-window history-modal-window">
+      <button class="profile-modal-close" id="closeClearDataBtn" aria-label="Tutup hapus data">
+        <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+
+      <div class="profile-modal-header history-modal-header">
+        <div class="history-header-top">
+          <div class="history-title-group">
+            <div class="history-icon-badge" aria-hidden="true">
+              <svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18"></path>
+                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+              </svg>
+            </div>
+            <div>
+              <h2>Hapus Data &amp; Kelola Cookie</h2>
+              <p>Bersihkan riwayat, cookie, cache, atau hapus cookie situs tertentu</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prisma-nav-tabs" role="tablist">
+        <button class="prisma-tab-btn active" id="tabClearBrowsing" role="tab">Hapus Data Penjelajahan</button>
+        <button class="prisma-tab-btn" id="tabCookieInspector" role="tab">Inspektur Cookie</button>
+      </div>
+
+      <div id="panelClearBrowsing" class="clear-data-panel">
+        <label class="clear-check-row">
+          <input type="checkbox" id="clearOptHistory" checked>
+          <div>
+            <strong>Riwayat Penjelajahan</strong>
+            <small>Daftar halaman yang pernah dikunjungi di profil ini</small>
+          </div>
+        </label>
+        <label class="clear-check-row">
+          <input type="checkbox" id="clearOptCookies" checked>
+          <div>
+            <strong>Cookie &amp; Sesi Login</strong>
+            <small>Mengeluarkan akun dari situs yang menyimpan cookie</small>
+          </div>
+        </label>
+        <label class="clear-check-row">
+          <input type="checkbox" id="clearOptCache" checked>
+          <div>
+            <strong>Cache Gambar, Skrip &amp; DNS</strong>
+            <small>Membebaskan ruang &amp; menyegarkan resolusi situs</small>
+          </div>
+        </label>
+        <label class="clear-check-row">
+          <input type="checkbox" id="clearOptSiteData">
+          <div>
+            <strong>Data Penyimpanan Situs (LocalStorage / IndexedDB / SW)</strong>
+            <small>Menghapus data aplikasi web offline secara menyeluruh</small>
+          </div>
+        </label>
+
+        <div class="bm-form-group clear-origin-group">
+          <label for="clearOptOrigin">Opsional: Khusus Origin Tertentu (kosongkan untuk semua situs)</label>
+          <input type="text" id="clearOptOrigin" class="prisma-input" placeholder="https://example.com">
+        </div>
+
+        <button class="btn-prisma-action btn-danger-action" id="btnExecuteClearData">Hapus Data Terpilih</button>
+      </div>
+
+      <div id="panelCookieInspector" class="clear-data-panel hidden">
+        <div class="cookie-toolbar">
+          <input type="text" id="cookieSearchInput" class="prisma-input" placeholder="Filter domain atau nama cookie..." aria-label="Filter domain atau nama cookie">
+          <button class="btn-setting-action" id="btnRefreshCookies">Muat Ulang</button>
+        </div>
+        <div class="history-list-container" id="cookieListContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-App Toast Container -->
+  <div class="nexa-toast-container" id="toastContainer" aria-live="polite"></div>
 
   <script src="browser.js"></script>
 </body>

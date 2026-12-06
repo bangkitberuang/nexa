@@ -1,0 +1,85 @@
+{
+  "upstream": {
+    "repo": "https://github.com/brave/brave-core.git",
+    "tag": "v1.100.62",
+    "chromiumVersion": "158.0.8127.108"
+  },
+  "nexaVersion": "1.0.2",
+  "company": {
+    "fullName": "Bangkit Beruang Ecosystem",
+    "shortName": "BangkitBeruang",
+    "copyright": "Copyright 2026 Bangkit Beruang Ecosystem. Based on Brave & Chromium."
+  },
+  "product": {
+    "fullName": "NEXA Kitt Browser",
+    "shortName": "NEXA",
+    "installerFullName": "NEXA Kitt Browser Installer",
+    "installerShortName": "NEXA Installer",
+    "description": "NEXA Kitt Browser is a fast, privacy-first web browser built on the Brave/Chromium engine by Bangkit Beruang Ecosystem."
+  },
+  "binary": {
+    "executableStem": "nexa",
+    "windowsExe": "nexa.exe",
+    "windowsInstallerExe": "nexa_installer.exe",
+    "distName": "nexa-kitt-browser",
+    "linuxPackageName": "nexa-kitt-browser",
+    "windowsSetupPrefix": "NEXAKittBrowser"
+  },
+  "paths": {
+    "companyPathName": "BangkitBeruang",
+    "productPathName": "NEXA-Kitt-Browser",
+    "devProductPathName": "NEXA-Kitt-Browser-Development",
+    "macBundleId": "io.bangkitberuang.nexa",
+    "urlScheme": "nexa-browser",
+    "progIdPrefix": "NEXA",
+    "baseAppName": "NEXA Kitt Browser",
+    "baseAppId": "NEXAKittBrowser",
+    "updateIsMachineEnvVar": "BangkitBeruangUpdateIsMachine"
+  },
+  "windowsGuids": {
+    "stable": "{E4B7C291-5A8D-4F31-9B12-7D3E6A94C101}",
+    "beta": "{E4B7C291-5A8D-4F31-9B12-7D3E6A94C102}",
+    "dev": "{E4B7C291-5A8D-4F31-9B12-7D3E6A94C103}",
+    "nightly": "{E4B7C291-5A8D-4F31-9B12-7D3E6A94C104}",
+    "updaterUpgradeCode": "{E4B7C291-5A8D-4F31-9B12-7D3E6A94C1FF}"
+  },
+  "windowsClsids": {
+    "stable": {
+      "toastActivator": "{0x3b8c9d10, 0x4e21, 0x4f7a, {0x9c, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x01}}",
+      "elevatorClsid": "{0x4b8c9d10, 0x4e21, 0x4f7a, {0x9c, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x02}}",
+      "elevatorIid": "{0x5b8c9d10, 0x4e21, 0x4f7a, {0x9c, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x03}}"
+    },
+    "beta": {
+      "toastActivator": "{0x3b8c9d20, 0x4e21, 0x4f7a, {0x9c, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x11}}",
+      "elevatorClsid": "{0x4b8c9d20, 0x4e21, 0x4f7a, {0x9c, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x12}}",
+      "elevatorIid": "{0x5b8c9d20, 0x4e21, 0x4f7a, {0x9c, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x13}}"
+    },
+    "dev": {
+      "toastActivator": "{0x3b8c9d30, 0x4e21, 0x4f7a, {0x9c, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x21}}",
+      "elevatorClsid": "{0x4b8c9d30, 0x4e21, 0x4f7a, {0x9c, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x22}}",
+      "elevatorIid": "{0x5b8c9d30, 0x4e21, 0x4f7a, {0x9c, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x23}}"
+    },
+    "nightly": {
+      "toastActivator": "{0x3b8c9d40, 0x4e21, 0x4f7a, {0x9c, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x31}}",
+      "elevatorClsid": "{0x4b8c9d40, 0x4e21, 0x4f7a, {0x9c, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x32}}",
+      "elevatorIid": "{0x5b8c9d40, 0x4e21, 0x4f7a, {0x9c, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x33}}"
+    },
+    "developer": {
+      "activeSetupGuid": "\"{E4B7C291-5A8D-4F31-9B12-7D3E6A94C1D0}\"",
+      "toastActivator": "{0x3b8c9d50, 0x4e21, 0x4f7a, {0x9c, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x41}}",
+      "elevatorClsid": "{0x4b8c9d50, 0x4e21, 0x4f7a, {0x9c, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x42}}",
+      "elevatorIid": "{0x5b8c9d50, 0x4e21, 0x4f7a, {0x9c, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x43}}"
+    }
+  },
+  "features": {
+    "disableBraveRewards": true,
+    "disableBraveWallet": true,
+    "disableBraveNews": true,
+    "disableBraveTalk": true,
+    "disableBraveVpn": true,
+    "disableBraveAiChat": true,
+    "disableUpstreamUpdater": true,
+    "keepBraveShields": true,
+    "bundleKittDeskExtension": true
+  }
+}

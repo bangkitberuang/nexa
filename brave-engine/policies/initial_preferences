@@ -1,0 +1,51 @@
+{
+  "distribution": {
+    "import_bookmarks": false,
+    "import_bookmarks_from_file": "",
+    "import_history": false,
+    "import_search_engine": false,
+    "make_chrome_default": false,
+    "make_chrome_default_for_user": false,
+    "suppress_first_run_bubble": true,
+    "do_not_create_any_shortcuts": false,
+    "do_not_create_desktop_shortcut": false,
+    "do_not_create_quick_launch_shortcut": false,
+    "do_not_create_taskbar_shortcut": false,
+    "skip_first_run_ui": true,
+    "show_welcome_page": false
+  },
+  "browser": {
+    "show_home_button": true,
+    "check_default_browser": false,
+    "has_seen_welcome_page": true
+  },
+  "bookmark_bar": {
+    "show_on_all_tabs": true
+  },
+  "brave": {
+    "p3a": {
+      "enabled": false
+    },
+    "stats": {
+      "reporting_enabled": false
+    },
+    "rewards": {
+      "enabled": false
+    },
+    "today": {
+      "opted_in": false
+    },
+    "wallet": {
+      "show_wallet_icon_on_toolbar": false
+    }
+  },
+  "sync_promo": {
+    "show_on_first_run_allowed": false
+  },
+  "session": {
+    "restore_on_startup": 5
+  },
+  "first_run_tabs": [
+    "https://search.brave.com"
+  ]
+}

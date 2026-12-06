@@ -192,45 +192,80 @@ async function computeSha256(arrayBuffer) {
 
 // --- Persistence ---
 
-async function loadSettings() {
+function hasChromeStorage() {
+  return typeof chrome !== 'undefined' && Boolean(chrome.storage && chrome.storage.local);
+}
+
+function getStorageItems(keys) {
   return new Promise((resolve) => {
-    chrome.storage.local.get([
-      'kittdesk_ip', 'kittdesk_port', 'kittdesk_token', 'kittdesk_autoconnect', 'kittdesk_history',
-      'deskdrop_ip', 'deskdrop_port', 'deskdrop_token', 'deskdrop_autoconnect', 'deskdrop_history'
-    ], (data) => {
-      const savedIp = data.kittdesk_ip || data.deskdrop_ip;
-      const savedPort = data.kittdesk_port || data.deskdrop_port;
-      const savedToken = data.kittdesk_token || data.deskdrop_token;
-      const savedAuto = data.kittdesk_autoconnect !== undefined ? data.kittdesk_autoconnect : data.deskdrop_autoconnect;
-      const savedHistory = data.kittdesk_history || data.deskdrop_history;
-
-      if (savedIp) ipInput.value = savedIp;
-      if (savedPort) portInput.value = savedPort;
-      else portInput.value = DEFAULT_PORT;
-      
-      if (savedToken) {
-        tokenInput.value = savedToken;
-      } else {
-        tokenInput.value = generateRandomToken();
-        saveSettings();
+    if (hasChromeStorage()) {
+      chrome.storage.local.get(keys, resolve);
+      return;
+    }
+    const result = {};
+    for (const key of keys) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw !== null) result[key] = JSON.parse(raw);
+      } catch {
+        // ignore parse errors
       }
-
-      if (savedAuto !== undefined) {
-        autoConnectCheckbox.checked = savedAuto;
-      }
-
-      if (savedHistory && Array.isArray(savedHistory)) {
-        transferHistory = savedHistory;
-        renderHistory();
-      }
-
-      resolve(data);
-    });
+    }
+    resolve(result);
   });
 }
 
+function setStorageItems(items) {
+  if (hasChromeStorage()) {
+    chrome.storage.local.set(items);
+    return;
+  }
+  for (const [key, val] of Object.entries(items)) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch {
+      // ignore storage quota errors
+    }
+  }
+}
+
+async function loadSettings() {
+  const data = await getStorageItems([
+    'kittdesk_ip', 'kittdesk_port', 'kittdesk_token', 'kittdesk_autoconnect', 'kittdesk_history',
+    'deskdrop_ip', 'deskdrop_port', 'deskdrop_token', 'deskdrop_autoconnect', 'deskdrop_history'
+  ]);
+
+  const savedIp = data.kittdesk_ip || data.deskdrop_ip;
+  const savedPort = data.kittdesk_port || data.deskdrop_port;
+  const savedToken = data.kittdesk_token || data.deskdrop_token;
+  const savedAuto = data.kittdesk_autoconnect !== undefined ? data.kittdesk_autoconnect : data.deskdrop_autoconnect;
+  const savedHistory = data.kittdesk_history || data.deskdrop_history;
+
+  if (savedIp) ipInput.value = savedIp;
+  if (savedPort) portInput.value = savedPort;
+  else portInput.value = DEFAULT_PORT;
+
+  if (savedToken) {
+    tokenInput.value = savedToken;
+  } else {
+    tokenInput.value = generateRandomToken();
+    saveSettings();
+  }
+
+  if (savedAuto !== undefined) {
+    autoConnectCheckbox.checked = savedAuto;
+  }
+
+  if (savedHistory && Array.isArray(savedHistory)) {
+    transferHistory = savedHistory;
+    renderHistory();
+  }
+
+  return data;
+}
+
 function saveSettings() {
-  chrome.storage.local.set({
+  setStorageItems({
     kittdesk_ip: ipInput.value.trim(),
     kittdesk_port: portInput.value.trim() || DEFAULT_PORT,
     kittdesk_token: tokenInput.value.trim(),
@@ -617,7 +652,7 @@ function handleIncomingText(msg) {
   showToast('Teks baru diterima dari HP!');
 
   // Desktop notification if supported
-  if (chrome.runtime && chrome.runtime.sendMessage) {
+  if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.sendMessage) {
     chrome.runtime.sendMessage({
       type: 'SHOW_NOTIFICATION',
       title: 'Teks dari HP',
@@ -855,7 +890,7 @@ async function handleIncomingFileDone(msg) {
 function triggerDownload(blobUrl, filename, metadata) {
   const downloadPath = `KittDesk/${filename}`;
   
-  if (chrome.downloads && chrome.downloads.download) {
+  if (typeof chrome !== 'undefined' && chrome.downloads && chrome.downloads.download) {
     chrome.downloads.download({
       url: blobUrl,
       filename: downloadPath,

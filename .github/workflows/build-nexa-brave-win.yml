@@ -1,0 +1,81 @@
+name: Build NEXA Kitt Browser (Brave-Core Windows)
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner_label:
+        description: "GitHub runner label (requires >=150 GB free disk & >=16 GB RAM; standard windows-latest only has ~14 GB free)"
+        required: true
+        default: "self-hosted"
+        type: string
+      build_type:
+        description: "Chromium/Brave build configuration"
+        required: true
+        default: "Release"
+        type: choice
+        options:
+          - Release
+          - Static
+          - Component
+      prepare_only:
+        description: "Verify clone + rebrand + patch application without full C++ compilation"
+        required: false
+        default: false
+        type: boolean
+      work_dir:
+        description: "Workspace drive path for Chromium + brave-core checkout"
+        required: true
+        default: "C:\\nexa-brave"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    # NOTE: Standard GitHub-hosted windows-latest runners (~14 GB free disk) cannot fit
+    # a 100+ GB Chromium + brave-core checkout. Use a self-hosted Windows runner or a
+    # larger Windows runner configured with >=150 GB free disk & >=16 GB RAM.
+    runs-on: ${{ inputs.runner_label }}
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout NEXA Rebrand Repository
+        uses: actions/checkout@v4
+
+      - name: Verify Toolchain Versions
+        shell: pwsh
+        run: |
+          git --version
+          node -v
+          pnpm -v
+          python --version
+
+      - name: Run NEXA Rebrand Unit & Contract Tests
+        shell: pwsh
+        run: npm test
+
+      - name: Build NEXA Kitt Browser via brave-core
+        shell: pwsh
+        run: |
+          $params = @{
+            WorkDir   = "${{ inputs.work_dir }}"
+            BuildType = "${{ inputs.build_type }}"
+            TargetArch = "x64"
+          }
+          if ("${{ inputs.prepare_only }}" -eq "true") {
+            $params["PrepareOnly"] = $true
+          }
+          & .\brave-engine\scripts\build-windows.ps1 @params
+
+      - name: Collect NEXA Dist & Installer Artifacts
+        if: ${{ !inputs.prepare_only }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexa-kitt-browser-win-x64-${{ inputs.build_type }}
+          path: |
+            ${{ inputs.work_dir }}\src\out\${{ inputs.build_type }}\dist\*.zip
+            ${{ inputs.work_dir }}\src\out\${{ inputs.build_type }}\nexa_installer.exe
+            ${{ inputs.work_dir }}\src\out\${{ inputs.build_type }}\nexa_dist_extras\**
+          if-no-files-found: warn
+          retention-days: 14

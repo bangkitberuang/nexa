@@ -1,0 +1,24 @@
+# NEXA Kitt Browser — GN Build Overrides for brave-core (v1.100.62 / Chromium 158)
+# Reference mirror of brave-engine/config/nexa.gn.json.
+# Note: build-windows.ps1 forwards nexa.gn.json via `--gn=<key>:<value>`.
+
+# Output executable stem: produces nexa.exe on Windows (via build/config.gni & build/win/BUILD.gn)
+brave_product_name = "nexa"
+
+# Keep Brave Shields / adblock-rust intact while removing non-NEXA bloatware
+is_brave_origin_branded = false
+enable_brave_rewards = false
+enable_brave_wallet = false
+enable_brave_news = false
+enable_brave_talk = false
+enable_brave_vpn_v1 = false
+enable_brave_vpn_v2 = false
+enable_ai_chat = false
+
+# Disable Brave's Omaha/upstream auto-updater & code signing for local/custom Windows builds
+build_omaha = false
+enable_updater = false
+skip_signing = true
+
+# Required when binaries are unsigned so Widevine/CDM verification does not reject nexa.exe
+enable_cdm_host_verification = false
